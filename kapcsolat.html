@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kapcsolat | Gut Gabi Coaching</title>
+  <meta name="description" content="Kapcsolatfelvétel – Lépj kapcsolatba Gut Gabival egyéni coaching, mentorprogram, tréningek vagy rendezvények kapcsán." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2096" />
+  <link rel="apple-touch-icon" href="assets/images/favicon.png?v=2096" />
+  <link rel="stylesheet" href="styles.css?v=2091" />
+  <link rel="stylesheet" href="responsive-heroes.css?v=1" />
+  <style>
+    /* Finom, nőies pasztellkék kapszula-dropdown (a .tk-select-chip.is-selected stílusában) */
+    .pastel-dropdown {
+      position: relative;
+      width: 100%;
+      user-select: none;
+    }
+
+    .pastel-dropdown-trigger {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9BB5C4 0%, #B4C9D6 52%, #86A4B6 100%);
+      border: 1px solid #7898AB;
+      font-family: var(--font-inter);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #162229;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(120, 152, 171, 0.18);
+      transition: all 0.22s ease;
+    }
+
+    .pastel-dropdown-trigger:hover {
+      background: linear-gradient(135deg, #8EAAB9 0%, #A8C0CE 52%, #7898AB 100%);
+      box-shadow: 0 6px 16px rgba(120, 152, 171, 0.26);
+    }
+
+    .pastel-dropdown-chevron {
+      flex-shrink: 0;
+      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+      color: #162229;
+    }
+
+    .pastel-dropdown.is-open .pastel-dropdown-chevron {
+      transform: rotate(180deg);
+    }
+
+    .pastel-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background-color: #E5F0F5;
+      border: 1px solid #7898AB;
+      border-radius: 16px;
+      padding: 0.38rem;
+      box-shadow: 0 12px 28px rgba(30, 44, 53, 0.14);
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .pastel-dropdown.is-open .pastel-dropdown-menu {
+      display: flex;
+    }
+
+    .pastel-dropdown-item {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.54rem 1rem;
+      font-family: var(--font-inter);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #24343E;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: all 0.18s ease;
+    }
+
+    .pastel-dropdown-item:hover {
+      background-color: rgba(155, 181, 196, 0.32);
+    }
+
+    .pastel-dropdown-item.is-selected {
+      background: linear-gradient(135deg, #9BB5C4 0%, #B4C9D6 52%, #86A4B6 100%);
+      border-color: #7898AB;
+      font-weight: 700;
+      color: #162229;
+    }
+
+    .kapcsolat-info-card {
+      padding: 0.95rem 1rem !important;
+    }
+
+    .kapcsolat-info-value {
+      font-size: 0.88rem !important;
+      white-space: nowrap !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+    }
+  </style>
+</head>
+<body class="subpage-body">
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <div class="app-header-wrapper is-scrolled subpage-header" id="app-header">
+    <div class="app-header-stack">
+      <header class="app-header" id="site-header">
+        <div class="header-logo-area">
+          <a aria-label="Ugrás a főoldalra" class="header-logo-link" href="index.html">
+            <img src="assets/images/gabi-footer-logo.png?v=2028" alt="Gut Gabi Coaching" class="header-script-logo" data-cms="g74c6fe52a" />
+          </a>
+        </div>
+
+        <nav class="maya-nav-links" aria-label="Fő navigáció">
+          <a href="index.html#hero" class="maya-nav-item" data-cms="gcbd905877">KEZDŐLAP</a>
+          <a href="rolam.html" class="maya-nav-item" data-cms="ge0d666678">RÓLAM</a>
+          <a href="index.html#studio" class="maya-nav-item" data-cms="gc12b042ab">SZOLGÁLTATÁSOK</a>
+          <a href="videotar.html" class="maya-nav-item" data-cms="g5f7f2bf77">VIDEÓTÁR</a>
+          <a href="kapcsolat.html" class="btn btn-pill btn-size-medium maya-nav-cta" aria-current="page" data-cms="gfe5278201">
+            KAPCSOLAT
+            <span class="btn-end-icon">
+              <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.5 4.5L21 12M21 12L13.5 19.5M21 12H3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+          </a>
+        </nav>
+
+        <button class="menu-icon-btn mobile-only-menu-btn" id="menu-toggle-btn" type="button" aria-label="Open Menu" aria-expanded="false">
+          <div class="menu-icon-box">
+            <svg class="menu-icon-svg menu-icon-hamburger" focusable="false" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"></path>
+            </svg>
+            <svg class="menu-icon-svg menu-icon-close" focusable="false" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+            </svg>
+          </div>
+        </button>
+      </header>
+
+      <div class="header-menu-collapse" id="header-menu" aria-hidden="true">
+        <div class="header-menu-inner">
+          <nav class="header-menu-nav" aria-label="Main navigation menu">
+            <a href="index.html#hero" class="header-menu-nav-link" data-cms="g04992a7c8">Kezdőlap</a>
+            <a href="rolam.html" class="header-menu-nav-link" data-cms="g1d085e551">Rólam</a>
+            <a href="index.html#studio" class="header-menu-nav-link" data-cms="g0c5cbd726">Szolgáltatások</a>
+            <a href="videotar.html" class="header-menu-nav-link" data-cms="g0a457eaba">Videótár</a>
+            <a href="kapcsolat.html" class="header-menu-nav-link" data-cms="gf8d92c6ec">Kapcsolat</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="header-backdrop" id="header-backdrop" aria-hidden="true"></div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT – KAPCSOLAT ALOLDAL
+       ======================================================================== -->
+  <main class="styles_page__XVCLN subpage-main">
+    <section class="subpage-section">
+      <div class="subpage-container">
+        <a href="index.html" class="subpage-back-link" data-cms="c5bba81f">
+          <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.5 19.5L3 12M3 12L10.5 4.5M3 12H21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          Vissza a főoldalra
+        </a>
+
+        <article class="subpage-card">
+          <div class="subpage-media subpage-media--original">
+            <img src="assets/images/kapcsolat-gabi-telefon.png?v=2091" alt="Gut Gabi – Kapcsolatfelvétel és személyes megkeresés" data-cms="cf25e534" />
+          </div>
+
+          <div class="subpage-content">
+            <div class="subpage-header-block">
+              <p class="promo-eyebrow" data-cms="c633cff3">GUT GABI COACHING · JELENTKEZÉSI LAP ÉS KAPCSOLAT</p>
+              <h1 class="typo-editorial-h1 subpage-title" data-cms="c214cfad">Jelentkezési lap</h1>
+              <p class="subpage-lead" data-cms="c2aca66c">Örülök, hogy itt vagy! Itt nemcsak tudást kapsz, hanem figyelmet, támogatást, biztonságot és lehetőséget a fejlődésre.</p>
+            </div>
+
+            <div class="kapcsolat-info-grid">
+              <a href="mailto:veledegyutt@gutgabi.hu" class="kapcsolat-info-card">
+                <span class="kapcsolat-info-label" data-cms="cc57ff39">E-mail cím</span>
+                <span class="kapcsolat-info-value" data-cms="cb7fc574">veledegyutt@gutgabi.hu</span>
+              </a>
+              <a href="tel:+36709424443" class="kapcsolat-info-card">
+                <span class="kapcsolat-info-label" data-cms="c4059fdd">Telefonszám</span>
+                <span class="kapcsolat-info-value" data-cms="c89fad63">06 70 942 44 43</span>
+              </a>
+              <div class="kapcsolat-info-card">
+                <span class="kapcsolat-info-label" data-cms="c95a86ed">Konzultáció</span>
+                <span class="kapcsolat-info-value" data-cms="c17db7f3">Személyesen (Szeged) és Online</span>
+              </div>
+            </div>
+
+            <div class="kapcsolat-form-box" id="jelentkezesi-lap">
+              <form id="kapcsolat-main-form" novalidate style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <!-- 1. SZEMÉLYES ADATOK -->
+                <div>
+                  <h2 class="typo-editorial-h3 subpage-subheading" style="margin-bottom: 0.25rem;" data-cms="cafe184b">Személyes adatok</h2>
+                  <p class="subpage-body-text" style="margin-bottom: 0.9rem;" data-cms="c48e051d">Kérlek, add meg a jelentkezéshez és a kapcsolattartáshoz szükséges adataidat.</p>
+
+                  <div class="kapcsolat-form-grid">
+                    <div class="kapcsolat-field">
+                      <label class="kapcsolat-label" for="kapcsolat-name" data-cms="c2005645">Teljes név *</label>
+                      <input type="text" id="kapcsolat-name" name="name" class="kapcsolat-input" placeholder="Pl. Kovács Anna" required />
+                    </div>
+
+                    <div class="kapcsolat-field">
+                      <label class="kapcsolat-label" for="kapcsolat-address" data-cms="c334096e">Lakcím *</label>
+                      <input type="text" id="kapcsolat-address" name="address" class="kapcsolat-input" placeholder="Pl. 6726 Szeged, Példa utca 12." required />
+                    </div>
+
+                    <div class="kapcsolat-field">
+                      <label class="kapcsolat-label" for="kapcsolat-phone" data-cms="c3d87889">Telefonszám *</label>
+                      <input type="tel" id="kapcsolat-phone" name="phone" class="kapcsolat-input" placeholder="+36 70 123 4567" required />
+                    </div>
+
+                    <div class="kapcsolat-field">
+                      <label class="kapcsolat-label" for="kapcsolat-email" data-cms="ca7840da">E-mail-cím *</label>
+                      <input type="email" id="kapcsolat-email" name="email" class="kapcsolat-input" placeholder="pelda@email.hu" required />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. MELYIK PROGRAMRA JELENTKEZEL? -->
+                <div style="border-top: 1px solid rgba(120, 152, 171, 0.32); padding-top: 1.35rem;">
+                  <h2 class="typo-editorial-h3 subpage-subheading" style="margin-bottom: 0.25rem;" data-cms="c8768df9">Melyik programra jelentkezel?</h2>
+                  <p class="subpage-body-text" style="margin-bottom: 0.85rem;" data-cms="c3ebe2b2">Kattints a kiválasztott képzésre, tréningre vagy programra.</p>
+
+                  <input type="hidden" id="kapcsolat-program-input" name="program" value="Prémium Mentorprogram" />
+
+                  <!-- Kategóriák szerinti választó gombok -->
+                  <div id="kapcsolat-topic-chips" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                    <div>
+                      <span class="kapcsolat-label" style="display: block; margin-bottom: 0.4rem; font-size: 0.76rem; color: #537386;" data-cms="c2bdee6c">Képzések</span>
+                      <div class="tk-chip-selector">
+                        <button type="button" class="tk-select-chip" data-topic="Alapképzés" data-cms="cb40fccf">Alapképzés</button>
+                        <button type="button" class="tk-select-chip" data-topic="VIP képzés" data-cms="c42c305c">VIP képzés</button>
+                        <button type="button" class="tk-select-chip" data-topic="Mesterképzés" data-cms="c8d71f76">Mesterképzés</button>
+                        <button type="button" class="tk-select-chip" data-topic="Boldogságképzés" data-cms="c9dc2e00">Boldogságképzés</button>
+                        <button type="button" class="tk-select-chip" data-topic="Flow-élményképzés" data-cms="c7653d06">Flow-élményképzés</button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span class="kapcsolat-label" style="display: block; margin-bottom: 0.4rem; font-size: 0.76rem; color: #537386;" data-cms="c18973de">Tréningek</span>
+                      <div class="tk-chip-selector">
+                        <button type="button" class="tk-select-chip" data-topic="Hatékony időgazdálkodás" data-cms="c82fd5bf">Hatékony időgazdálkodás</button>
+                        <button type="button" class="tk-select-chip" data-topic="Stresszkezelés" data-cms="cfceb741">Stresszkezelés</button>
+                        <button type="button" class="tk-select-chip" data-topic="Reziliencia" data-cms="ccf0f0f3">Reziliencia</button>
+                        <button type="button" class="tk-select-chip" data-topic="Érzelmi intelligencia" data-cms="c5bef1db">Érzelmi intelligencia</button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span class="kapcsolat-label" style="display: block; margin-bottom: 0.4rem; font-size: 0.76rem; color: #537386;" data-cms="c7cd2fe6">Programok és workshopok</span>
+                      <div class="tk-chip-selector">
+                        <button type="button" class="tk-select-chip is-selected" data-topic="Prémium Mentorprogram" data-cms="cfcf3846">Prémium Mentorprogram</button>
+                        <button type="button" class="tk-select-chip" data-topic="Új fejezet program" data-cms="ce8bb4d5">Új fejezet program</button>
+                        <button type="button" class="tk-select-chip" data-topic="Reziliencia Akadémia" data-cms="c7c24c0e">Reziliencia Akadémia</button>
+                        <button type="button" class="tk-select-chip" data-topic="Reziliencia Workshop" data-cms="cc4c8e02">Reziliencia Workshop</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="kapcsolat-field" style="margin-top: 1.1rem;">
+                    <label class="kapcsolat-label" for="kapcsolat-group" data-cms="ca357b27">Tervezett időpont / csoport (ha ismert)</label>
+                    <input type="text" id="kapcsolat-group" name="planned_group" class="kapcsolat-input" placeholder="Pl. 2027. tavaszi csoport / rugalmas" />
+                  </div>
+                </div>
+
+                <!-- 3. RÉSZVÉTELI DÍJ ÉS FIZETÉS -->
+                <div style="border-top: 1px solid rgba(120, 152, 171, 0.32); padding-top: 1.35rem;">
+                  <h2 class="typo-editorial-h3 subpage-subheading" style="margin-bottom: 0.25rem;" data-cms="cdbe5095">Részvételi díj és fizetés</h2>
+                  <p class="subpage-body-text" style="margin-bottom: 0.85rem;" data-cms="c3de37bf">A részvételi díjról és a fizetési határidőről a kiválasztott program tájékoztatójában adunk információt.</p>
+
+                  <div class="kapcsolat-form-grid">
+                    <div class="kapcsolat-field">
+                      <span class="kapcsolat-label" id="payment-dropdown-label" data-cms="c5109fe0">Fizetési mód *</span>
+                      <input type="hidden" id="kapcsolat-payment" name="payment_method" value="Banki átutalás" />
+                      <div class="pastel-dropdown" id="pastel-payment-dropdown">
+                        <button
+                          type="button"
+                          class="pastel-dropdown-trigger"
+                          id="pastel-payment-trigger"
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                          aria-labelledby="payment-dropdown-label"
+                        >
+                          <span id="pastel-payment-current" data-cms="c476631b">Banki átutalás</span>
+                          <svg class="pastel-dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                          </svg>
+                        </button>
+                        <div class="pastel-dropdown-menu" role="listbox" aria-labelledby="payment-dropdown-label">
+                          <button type="button" class="pastel-dropdown-item is-selected" role="option" aria-selected="true" data-payment-val="Banki átutalás">
+                            <span data-cms="c7bc0d0f">Banki átutalás</span>
+                          </button>
+                          <button type="button" class="pastel-dropdown-item" role="option" aria-selected="false" data-payment-val="Készpénz (ha az adott programnál elérhető)">
+                            <span data-cms="cca85356">Készpénz (ha elérhető)</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="kapcsolat-field">
+                      <label class="kapcsolat-label" data-cms="ce9c8063">Banki átutalási adatok</label>
+                      <div style="background-color: #D7E7EF; border-left: 4px solid #7898AB; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.86rem; line-height: 150%; color: #1E2C35;">
+                        <div data-cms="c2f8dbc6"><strong>Átutalás:</strong> K&amp;H Bank | <strong>10401268-50526869-55891009</strong></div>
+                        <div style="margin-top: 0.2rem;" data-cms="c1eb07a3"><strong>Közlemény:</strong> jelentkező neve és a választott program megnevezése.</div>
+                      </div>
+                    </div>
+
+                    <div class="kapcsolat-field is-full">
+                      <label class="kapcsolat-label" for="kapcsolat-message" data-cms="c8a7f7c0">Megjegyzés / kérdés (opcionális)</label>
+                      <textarea id="kapcsolat-message" name="message" class="kapcsolat-textarea" placeholder="Ha bármilyen kérdésed vagy egyéni kérésed van a jelentkezéssel kapcsolatban, írd meg bátran..." style="min-height: 90px;"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. NYILATKOZATOK -->
+                <div style="border-top: 1px solid rgba(120, 152, 171, 0.32); padding-top: 1.35rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                  <h2 class="typo-editorial-h3 subpage-subheading" style="margin-bottom: 0.1rem;" data-cms="c584ecea">Nyilatkozatok</h2>
+
+                  <label class="kapcsolat-consent-row">
+                    <input type="checkbox" id="kapcsolat-consent" required />
+                    <span data-cms="c045060b">Megismertem az <a href="adatvedelem.html" target="_blank">adatkezelési tájékoztatót</a>, és tudomásul veszem a jelentkezéshez szükséges adatkezelést. <strong>(kötelező) *</strong></span>
+                  </label>
+
+                  <label class="kapcsolat-consent-row">
+                    <input type="checkbox" id="kapcsolat-media-consent" />
+                    <span data-cms="c26f17f0">Hozzájárulok ahhoz, hogy a programon Rólam készült kép- és videófelvételeket a Gut Gabi Coaching kommunikációs felületein felhasználják. <em>(önkéntes)</em></span>
+                  </label>
+
+                  <div style="padding-top: 0.5rem;">
+                    <button type="submit" class="btn btn-cta btn-size-large" data-cms="cbaf2253">
+                      JELENTKEZÉS ELKÜLDÉSE
+                      <span class="btn-end-icon">
+                        <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M13.5 4.5L21 12M21 12L13.5 19.5M21 12H3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="kapcsolat-success-box" id="kapcsolat-success-box" role="status"></div>
+            </div>
+
+            <div class="subpage-note-callout">
+              <p data-cms="cbf2ba7f">„Nem az a fontos, hogy soha ne hajolj meg az élet viharaiban, hanem hogy mindig legyen erőd újra felegyenesedni.”</p>
+              <p><strong data-cms="c127b3d9">Nem vagy egyedül. Én itt vagyok és segítek Neked. Sok szeretettel várom a megkeresésed! <span class="beige-heart" aria-hidden="true"></span></strong></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sticky-subscription-bar" id="sticky-subscription" role="region" aria-label="Képzések megtekintése és Egyéni Coaching időpontfoglalás">
+      <div class="sticky-subscription-inner">
+        <div class="sticky-subscription-text">
+          <p class="sticky-subscription-title" data-cms="cb53eab2">Képzések megtekintése</p>
+          <p class="sticky-subscription-subtitle" data-cms="cd9bc48b">Fedezd fel az elérhető képzéseket, előadásokat és videóanyagokat.</p>
+        </div>
+        <a href="videotar.html" class="btn btn-cta sticky-subscription-cta" data-cms="c3fe5c58">
+          VIDEÓTÁR MEGTEKINTÉSE
+          <span class="btn-end-icon">
+            <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" fill="currentColor"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="coaching-booking-collapse" id="booking-collapse">
+      <div class="coaching-booking-container" id="idopontfoglalas">
+        <div class="coaching-booking-info">
+          <p class="coaching-booking-eyebrow" data-cms="c7e162f4">SZEMÉLYES ÉS ONLINE KONZULTÁCIÓ · NAPTÁR</p>
+          <h2 class="typo-editorial-h2 coaching-booking-title" data-cms="c4613ce1">Egyéni Coaching Időpontfoglalás</h2>
+          <p class="coaching-booking-lead" data-cms="c9dff5e6">
+            Amikor minden figyelem Rólad szól. Válassz a szabad napok és idősávok közül személyes vagy online egyéni coaching ülésre, és tedd meg az első lépést egy kiegyensúlyozottabb, önazonosabb élet felé.
+          </p>
+
+          <div class="coaching-mode-selector" role="group" aria-label="Konzultáció típusa">
+            <button type="button" class="coaching-mode-btn is-active" data-coaching-mode="Személyes coaching (60 perc)" data-cms="cb4123b2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              Személyes coaching (60 perc)
+            </button>
+            <button type="button" class="coaching-mode-btn" data-coaching-mode="Online konzultáció (60 perc)" data-cms="c15c3410">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              Online konzultáció (60 perc)
+            </button>
+          </div>
+
+          <div class="coaching-booking-highlights">
+            <div class="coaching-highlight-item">
+              <span class="coaching-highlight-dot"></span>
+              <span data-cms="c5fb0e9e"><strong>100% bizalmas, személyre szabott</strong> támogató folyamat</span>
+            </div>
+            <div class="coaching-highlight-item">
+              <span class="coaching-highlight-dot"></span>
+              <span data-cms="ca378d2d"><strong>Rugalmas időpontok</strong> délelőtti és délutáni sávokban is</span>
+            </div>
+            <div class="coaching-highlight-item">
+              <span class="coaching-highlight-dot"></span>
+              <span data-cms="c48d02cd"><strong>Gyors visszaigazolás</strong> e-mailben és telefonon</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coaching-calendar-card minup-widget-card">
+            <div data-minup-booking="gut-gabi" data-tab="services" data-lang="hu" data-dynamic-height="true" data-width="100%"></div>
+          </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer-contact">
+    <div class="footer-left">
+      <a aria-label="Ugrás a főoldalra" class="footer-script-logo-link" href="index.html">
+        <img src="assets/images/gabi-footer-logo.png?v=2028" alt="Gut Gabi Coaching" class="footer-script-logo-img" data-cms="g74c6fe52a" />
+      </a>
+    </div>
+
+    <div class="footer-right">
+      <div class="footer-columns-grid">
+        <nav class="footer-nav-col" aria-labelledby="footer-page-heading">
+          <span class="footer-nav-heading" id="footer-page-heading" data-cms="gef563a37c">OLDAL</span>
+          <ul class="footer-nav-list">
+            <li class="footer-nav-item"><a class="footer-nav-link" href="rolam.html" data-cms="g1d085e551">Rólam</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="index.html#studio" data-cms="g0c5cbd726">Szolgáltatások</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="videotar.html" data-cms="g0a457eaba">Videótár</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="kapcsolat.html" data-cms="gf8d92c6ec">Kapcsolat</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav-col" aria-labelledby="footer-social-heading">
+          <span class="footer-nav-heading" id="footer-social-heading" data-cms="g2fc6477a3">KÖZÖSSÉG</span>
+          <ul class="footer-nav-list">
+            <li class="footer-nav-item">
+              <a class="footer-nav-link footer-social-link" href="https://www.instagram.com/gutgabii/" target="_blank" rel="noopener noreferrer" data-cms="g1c24d1a47">
+                <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                Instagram
+              </a>
+            </li>
+            <li class="footer-nav-item">
+              <a class="footer-nav-link footer-social-link" href="https://www.facebook.com/gutgabi?locale=hu_HU" target="_blank" rel="noopener noreferrer" data-cms="g6d9d8f648">
+                <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+                Facebook
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav-col" aria-labelledby="footer-legal-heading">
+          <span class="footer-nav-heading" id="footer-legal-heading" data-cms="g0284c19ed">JOGI INFORMÁCIÓK</span>
+          <ul class="footer-nav-list">
+            <li class="footer-nav-item"><a class="footer-nav-link" href="aszf.html" data-cms="g709e1afc1">ÁSZF</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="adatvedelem.html" data-cms="g202a84a2b">Adatvédelem</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="adatvedelem.html#cookie-kezeles" data-cms="g72f10ff29">Cookie tájékoztató</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="impresszum.html" data-cms="g2438866c1">Impresszum</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <p class="footer-copyright" data-cms="gaebee650b">© 2026 Gut Gabi Coaching – Minden jog fenntartva.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const headerWrapper = document.getElementById('app-header');
+      const menuBtn = document.getElementById('menu-toggle-btn');
+      const headerBackdrop = document.getElementById('header-backdrop');
+      const headerMenu = document.getElementById('header-menu');
+
+      function setMenuOpen(open) {
+        headerWrapper.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        headerMenu.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = headerWrapper.classList.contains('menu-open');
+          setMenuOpen(!isOpen);
+        });
+      }
+
+      if (headerBackdrop) {
+        headerBackdrop.addEventListener('click', () => setMenuOpen(false));
+      }
+
+      headerMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      // Program selector chips + Jelentkezési lap handler
+      const chipsWrap = document.getElementById('kapcsolat-topic-chips');
+      const programInput = document.getElementById('kapcsolat-program-input');
+      const contactForm = document.getElementById('kapcsolat-main-form');
+      const contactSuccess = document.getElementById('kapcsolat-success-box');
+
+      function setSelectedProgram(progName) {
+        if (!progName) return;
+        if (programInput) {
+          programInput.value = progName;
+        }
+        if (chipsWrap) {
+          const chips = chipsWrap.querySelectorAll('.tk-select-chip');
+          chips.forEach((c) => {
+            const topic = c.getAttribute('data-topic') || '';
+            if (topic.toLowerCase() === progName.toLowerCase()) {
+              c.classList.add('is-selected');
+              if (programInput) programInput.value = topic;
+            } else {
+              c.classList.remove('is-selected');
+            }
+          });
+        }
+      }
+
+      if (chipsWrap) {
+        const chips = chipsWrap.querySelectorAll('.tk-select-chip');
+        chips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const topic = chip.getAttribute('data-topic');
+            setSelectedProgram(topic);
+          });
+        });
+      }
+
+      // Pre-select program from URL query param (?program=...)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlProg = params.get('program');
+        if (urlProg) {
+          setSelectedProgram(urlProg);
+        }
+      } catch (err) {}
+
+      // Pastel-blue pill dropdown for Fizetési mód
+      const paymentDropdown = document.getElementById('pastel-payment-dropdown');
+      const paymentTrigger = document.getElementById('pastel-payment-trigger');
+      const paymentCurrent = document.getElementById('pastel-payment-current');
+      const paymentInput = document.getElementById('kapcsolat-payment');
+
+      if (paymentDropdown && paymentTrigger && paymentInput) {
+        const items = paymentDropdown.querySelectorAll('.pastel-dropdown-item');
+
+        paymentTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !paymentDropdown.classList.contains('is-open');
+          paymentDropdown.classList.toggle('is-open', willOpen);
+          paymentTrigger.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        items.forEach((item) => {
+          item.addEventListener('click', () => {
+            const val = item.getAttribute('data-payment-val') || 'Banki átutalás';
+            paymentInput.value = val;
+            if (paymentCurrent) paymentCurrent.textContent = item.textContent.trim();
+            items.forEach((i) => {
+              const active = i === item;
+              i.classList.toggle('is-selected', active);
+              i.setAttribute('aria-selected', String(active));
+            });
+            paymentDropdown.classList.remove('is-open');
+            paymentTrigger.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!paymentDropdown.contains(e.target)) {
+            paymentDropdown.classList.remove('is-open');
+            paymentTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (contactForm && contactSuccess) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('kapcsolat-name').value.trim();
+          const addressVal = document.getElementById('kapcsolat-address').value.trim();
+          const phoneVal = document.getElementById('kapcsolat-phone').value.trim();
+          const emailVal = document.getElementById('kapcsolat-email').value.trim();
+          const progVal = programInput ? programInput.value : 'Kiválasztott program';
+          const groupVal = document.getElementById('kapcsolat-group').value.trim();
+          const paymentVal = document.getElementById('kapcsolat-payment').value;
+          const msgVal = document.getElementById('kapcsolat-message').value.trim();
+          const consent = document.getElementById('kapcsolat-consent').checked;
+          const mediaConsent = document.getElementById('kapcsolat-media-consent').checked;
+
+          if (!nameVal || !addressVal || !phoneVal || !emailVal || !progVal || !consent) {
+            contactSuccess.innerHTML = '<strong>Kérlek, töltsd ki az összes kötelező mezőt (*) és fogadd el az adatkezelési tájékoztatót!</strong>';
+            contactSuccess.classList.add('is-visible');
+            return;
+          }
+
+          contactSuccess.innerHTML =
+            `<strong>Kedves ${nameVal}! Köszönöm a jelentkezésedet! <span class="beige-heart" aria-hidden="true"></span></strong><br/>` +
+            `A jelentkezési lapodat rögzítettük a következő programra: <strong>${progVal}</strong>` +
+            (groupVal ? ` (${groupVal})` : '') + `.<br/>` +
+            `<strong>Választott fizetési mód:</strong> ${paymentVal}.<br/>` +
+            `<strong>Átutalási adatok:</strong> K&amp;H Bank | 10401268-50526869-55891009 (Közlemény: <em>${nameVal} – ${progVal}</em>).<br/>` +
+            `A visszaigazolást és a részletes tudnivalókat hamarosan elküldjük a megadott e-mail-címedre (<strong>${emailVal}</strong> / ${phoneVal}, lakcím: ${addressVal}, fotó/videó hozzájárulás: ${mediaConsent ? 'igen' : 'nem'}).`;
+          contactSuccess.classList.add('is-visible');
+          contactForm.reset();
+          setSelectedProgram(progVal);
+        });
+      }
+
+      const calRoot = document.querySelector('[data-coaching-calendar]');
+      if (calRoot) {
+        const monthNames = ['Január', 'Február', 'Március', 'Április', 'Május', 'Június', 'Július', 'Augusztus', 'Szeptember', 'Október', 'November', 'December'];
+        const shortMonths = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
+        const dayNames = ['Vasárnap', 'Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat'];
+        let currentYear = 2026, currentMonth = 10;
+        let selectedDate = { year: 2026, month: 10, day: 18 };
+        let selectedTime = '10:30';
+        let selectedMode = 'Személyes coaching (60 perc)';
+        const monthLabel = calRoot.querySelector('[data-cal-month-label]');
+        const daysGrid = calRoot.querySelector('[data-cal-days]');
+        const selectedLabel = calRoot.querySelector('[data-cal-selected-label]');
+        const prevMonthBtn = calRoot.querySelector('[data-cal-prev]');
+        const nextMonthBtn = calRoot.querySelector('[data-cal-next]');
+        const timeBtns = calRoot.querySelectorAll('[data-time]');
+        const modeBtns = document.querySelectorAll('[data-coaching-mode]');
+        const form = calRoot.querySelector('[data-cal-form]');
+        const successBox = calRoot.querySelector('[data-cal-success]');
+
+        function updateSelectedLabel() {
+          const d = new Date(selectedDate.year, selectedDate.month, selectedDate.day);
+          selectedLabel.textContent = `Kiválasztott nap: ${selectedDate.year}. ${shortMonths[selectedDate.month]} ${selectedDate.day}. (${dayNames[d.getDay()]})`;
+        }
+        function renderCalendar() {
+          monthLabel.textContent = `${currentYear}. ${monthNames[currentMonth]}`;
+          daysGrid.innerHTML = '';
+          const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+          const mondayOffset = (firstDay + 6) % 7;
+          const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+          for (let i = 0; i < mondayOffset; i++) {
+            const empty = document.createElement('span');
+            empty.className = 'cal-day-btn is-empty';
+            daysGrid.appendChild(empty);
+          }
+          for (let day = 1; day <= daysInMonth; day++) {
+            const dow = new Date(currentYear, currentMonth, day).getDay();
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = String(day);
+            btn.className = 'cal-day-btn ' + (dow === 0 || dow === 6 ? 'is-disabled' : 'is-available');
+            if (dow !== 0 && dow !== 6) {
+              if (selectedDate.year === currentYear && selectedDate.month === currentMonth && selectedDate.day === day) btn.classList.add('is-selected');
+              btn.addEventListener('click', () => { selectedDate = { year: currentYear, month: currentMonth, day }; renderCalendar(); updateSelectedLabel(); if (successBox) successBox.classList.remove('is-visible'); });
+            }
+            daysGrid.appendChild(btn);
+          }
+        }
+        if (prevMonthBtn) prevMonthBtn.addEventListener('click', () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(); });
+        if (nextMonthBtn) nextMonthBtn.addEventListener('click', () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar(); });
+        timeBtns.forEach((btn) => btn.addEventListener('click', () => { timeBtns.forEach((b) => b.classList.remove('is-selected')); btn.classList.add('is-selected'); selectedTime = btn.getAttribute('data-time') || '10:30'; }));
+        modeBtns.forEach((btn) => btn.addEventListener('click', () => { modeBtns.forEach((b) => b.classList.remove('is-active')); btn.classList.add('is-active'); selectedMode = btn.getAttribute('data-coaching-mode') || 'Személyes coaching (60 perc)'; }));
+        if (form) form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = form.querySelector('[data-cal-name]').value.trim();
+          const contactVal = form.querySelector('[data-cal-contact]').value.trim();
+          if (!nameVal || !contactVal) return;
+          successBox.innerHTML = `<strong>Köszönöm, ${nameVal}!</strong><br/>Az egyéni coaching időpontfoglalási igényedet rögzítettük: <strong>${selectedDate.year}. ${shortMonths[selectedDate.month]} ${selectedDate.day}. – ${selectedTime}</strong> (${selectedMode}). Hamarosan kereslek (${contactVal})!`;
+          successBox.classList.add('is-visible');
+          form.reset();
+        });
+        renderCalendar();
+        updateSelectedLabel();
+      }
+    })();
+  </script>
+  <script src="https://app.minup.io/widget/v1/widget.js" async></script>
+  <script src="minup-init.js?v=2086"></script>
+<script src="/_cms/site-forms.js" defer></script>
+</body>
+</html>

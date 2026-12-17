@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FittForma – Hamarosan | Gut Gabi Coaching</title>
+  <meta name="description" content="FittForma by Gut Gabi – Sport és Közösség. Csoportos tornák, élő online edzések és FittForma Videótár – hamarosan!" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2096" />
+  <link rel="apple-touch-icon" href="assets/images/favicon.png?v=2096" />
+  <link rel="stylesheet" href="styles.css?v=2090" />
+  <link rel="stylesheet" href="responsive-heroes.css?v=1" />
+  <style>
+    @font-face {
+      font-family: 'Awesome Serif VAR';
+      src: url('assets/fonts/AwesomeSerif-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Awesome Serif italic';
+      src: url('assets/fonts/AwesomeSerifItalic-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    /* Full-bleed FittForma Sport Hero matching the FittForma sport hero layout */
+    .ff-sport-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      background-color: #B6CC3C;
+    }
+
+    .ff-sport-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .ff-sport-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0%;
+      display: block;
+    }
+
+    .ff-sport-hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 6.5rem 4vw 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .ff-sport-hero-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ff-sport-hero-right {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.5rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-top: 18vh;
+    }
+
+    @media (min-width: 900px) {
+      .ff-sport-hero-right {
+        grid-column: 2 / 3;
+        padding-top: 8vh;
+        width: 100%;
+      }
+    }
+
+    .ff-sport-hero-eyebrow {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F8F3EA;
+      background-color: rgba(35, 37, 39, 0.24);
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .ff-sport-hero-title {
+      font-family: 'Awesome Serif VAR', 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(54px, 7.6vw, 118px);
+      line-height: 0.94;
+      letter-spacing: 0.04em;
+      color: #F6F3EC;
+      margin: 0;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .ff-sport-hero-cta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 0.5rem;
+    }
+
+    .ff-sport-hero-tagline {
+      font-family: 'Awesome Serif italic', 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(22px, 2.1vw, 32px);
+      color: #F8F3EA;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.28);
+      margin: 0 0 0.25rem;
+    }
+
+    .ff-sport-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 235px;
+      padding: 13px 26px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.24s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .ff-sport-btn--lime {
+      background-color: #C2D54E;
+      color: #232527;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    .ff-sport-btn--lime:hover {
+      background-color: #232527;
+      color: #F8F3EA;
+    }
+
+    .ff-sport-btn--turquoise {
+      background-color: #0FA6C8;
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    }
+
+    .ff-sport-btn--turquoise:hover {
+      background-color: #0A84A1;
+      color: #FFFFFF;
+    }
+
+    .ff-sport-underline-link {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #F8F3EA;
+      text-decoration: none;
+      border-bottom: 1.5px solid rgba(248, 243, 234, 0.85);
+      padding-bottom: 3px;
+      margin-top: 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .ff-sport-underline-link:hover {
+      opacity: 0.8;
+    }
+
+    .ff-sport-sub-link {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(248, 243, 234, 0.92);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(248, 243, 234, 0.65);
+      padding-bottom: 3px;
+    }
+
+    .ff-pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .ff-pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .ff-pillar-box {
+      background-color: rgba(253, 246, 233, 0.78);
+      border: 1px solid rgba(120, 152, 171, 0.45);
+      border-radius: 14px;
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .ff-pillar-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #1E2C35;
+      background-color: #D7E7EF;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .ff-pillar-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: #252525;
+      margin: 0;
+    }
+
+    .ff-pillar-desc {
+      font-size: 0.93rem;
+      line-height: 158%;
+      color: #3A352F;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="subpage-body">
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <div class="app-header-wrapper is-scrolled subpage-header" id="app-header">
+    <div class="app-header-stack">
+      <header class="app-header" id="site-header">
+        <div class="header-logo-area">
+          <a aria-label="Ugrás a főoldalra" class="header-logo-link" href="index.html">
+            <img src="assets/images/gabi-footer-logo.png?v=2028" alt="Gut Gabi Coaching" class="header-script-logo" data-cms="g74c6fe52a" />
+          </a>
+        </div>
+
+        <nav class="maya-nav-links" aria-label="Fő navigáció">
+          <a href="index.html#hero" class="maya-nav-item" data-cms="gcbd905877">KEZDŐLAP</a>
+          <a href="rolam.html" class="maya-nav-item" data-cms="ge0d666678">RÓLAM</a>
+          <a href="index.html#studio" class="maya-nav-item" data-cms="gc12b042ab">SZOLGÁLTATÁSOK</a>
+          <a href="videotar.html" class="maya-nav-item" data-cms="g5f7f2bf77">VIDEÓTÁR</a>
+          <a href="kapcsolat.html" class="btn btn-pill btn-size-medium maya-nav-cta" data-cms="gfe5278201">
+            KAPCSOLAT
+            <span class="btn-end-icon">
+              <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.5 4.5L21 12M21 12L13.5 19.5M21 12H3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+          </a>
+        </nav>
+
+        <button class="menu-icon-btn mobile-only-menu-btn" id="menu-toggle-btn" type="button" aria-label="Open Menu" aria-expanded="false">
+          <div class="menu-icon-box">
+            <svg class="menu-icon-svg menu-icon-hamburger" focusable="false" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"></path>
+            </svg>
+            <svg class="menu-icon-svg menu-icon-close" focusable="false" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+            </svg>
+          </div>
+        </button>
+      </header>
+
+      <div class="header-menu-collapse" id="header-menu" aria-hidden="true">
+        <div class="header-menu-inner">
+          <nav class="header-menu-nav" aria-label="Main navigation menu">
+            <a href="index.html#hero" class="header-menu-nav-link" data-cms="g04992a7c8">Kezdőlap</a>
+            <a href="rolam.html" class="header-menu-nav-link" data-cms="g1d085e551">Rólam</a>
+            <a href="index.html#studio" class="header-menu-nav-link" data-cms="g0c5cbd726">Szolgáltatások</a>
+            <a href="videotar.html" class="header-menu-nav-link" data-cms="g0a457eaba">Videótár</a>
+            <a href="kapcsolat.html" class="header-menu-nav-link" data-cms="gf8d92c6ec">Kapcsolat</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="header-backdrop" id="header-backdrop" aria-hidden="true"></div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT – FITTFORMA BY GUT GABI (HAMAROSAN)
+       ======================================================================== -->
+  <main class="styles_page__XVCLN">
+    <!-- 1. ZÖLD FITTFORMA HERO SZEKCIÓ ("HAMAROSAN" HEADLINE-NAL) -->
+    <section class="ff-sport-hero" id="fittforma-hero">
+      <div class="ff-sport-hero-bg">
+        <img src="assets/images/fittforma-hero-main.jpg?v=2074" alt="FittForma by Gut Gabi – Hamarosan" fetchpriority="high" data-cms="c1128a92" />
+      </div>
+
+      <div class="ff-sport-hero-inner">
+        <div class="ff-sport-hero-right">
+          <span class="ff-sport-hero-eyebrow" data-cms="c6efae63">FITTFORMA BY GUT GABI · SPORT ÉS KÖZÖSSÉG</span>
+          <h1 class="ff-sport-hero-title" data-cms="caafca65">Hamarosan</h1>
+
+          <div class="ff-sport-hero-cta-stack">
+            <p class="ff-sport-hero-tagline" data-cms="c9abc4f3">Neked, Rólad, Érted szól.</p>
+            <a href="#fittforma-reszletek" class="ff-sport-btn ff-sport-btn--lime" data-cms="c27a27df">FITTFORMA – SPORT</a>
+            <a href="index.html" class="ff-sport-btn ff-sport-btn--turquoise" data-cms="cf24d4da">GUT GABI COACHING</a>
+            <a href="kapcsolat.html" class="ff-sport-underline-link" data-cms="c251a7d2">ÉRDEKLŐDÖM AZ EDZÉSEKRŐL</a>
+            <a href="#fittforma-reszletek" class="ff-sport-sub-link" data-cms="c1b254a0">TORNÁZZ VELEM ÉLŐBEN VAGY ONLINE &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RÉSZLETES TÁJÉKOZTATÓ SZEKCIÓ A FITTFORMA SPORT OLDALRÓL -->
+    <section class="subpage-section" id="fittforma-reszletek" style="padding-top: 3.5rem;">
+      <div class="subpage-container">
+        <a href="index.html#fittforma-section" class="subpage-back-link" data-cms="c84b7c74">
+          <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.5 19.5L3 12M3 12L10.5 4.5M3 12H21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          Vissza a főoldalra
+        </a>
+
+        <article class="subpage-card legal-full-card">
+          <div class="subpage-content">
+            <div class="subpage-header-block">
+              <p class="promo-eyebrow" data-cms="c2ae36a5">FITTFORMA BY GUT GABI · HAMAROSAN ÉRKEZIK</p>
+              <h2 class="typo-editorial-h1 subpage-title" data-cms="cc871192">Mozgás, energia és megtartó közösség – Hamarosan új felületen!</h2>
+              <p class="subpage-lead" data-cms="cf22d489">A csoportos órákon az energiák összeadódnak: személyesen, élőben online vagy a Videótárban, amikor Neked jó.</p>
+            </div>
+
+            <div class="subpage-body-text">
+              <p data-cms="c4d3db28">A megújult <strong>FittForma by Gut Gabi</strong> sportos oldal és online edzésplatform jelenleg az utolsó simítások alatt áll, és <strong>hamarosan</strong> megnyitja kapuit! Addig is itt találod a legfontosabb információkat a mozgási lehetőségekről, amelyekkel személyesen vagy otthonról, a saját időbeosztásod szerint kapcsolódhatsz be.</p>
+            </div>
+
+            <div class="ff-pillars-grid">
+              <div class="ff-pillar-box">
+                <span class="ff-pillar-badge" data-cms="cc23b316">SZEMÉLYESEN A RÉGIÓBAN</span>
+                <h3 class="ff-pillar-title" data-cms="c838c45b">Csoportos tornák</h3>
+                <p class="ff-pillar-desc" data-cms="cacf247d">Személyes, lendületes közösségi órák a térség településein (Zákányszék, Ruzsa, Bordány, Ásotthalom). Valódi közösségi élmény, egymást húzó energia és feltöltődés.</p>
+              </div>
+
+              <div class="ff-pillar-box">
+                <span class="ff-pillar-badge" data-cms="c0aaa8ec">ÉLŐBEN OTTHONRÓL</span>
+                <h3 class="ff-pillar-title" data-cms="c39e6bf2">Online LIVE torna</h3>
+                <p class="ff-pillar-desc" data-cms="c69fe192">Heti 2 élő edzés a zárt online közösségben, hogy bárhonnan együtt mozoghass velünk valós időben, támogató és motiváló légkörben.</p>
+              </div>
+
+              <div class="ff-pillar-box">
+                <span class="ff-pillar-badge" data-cms="c55c3249">BÁRMIKOR, AMIKOR NEKED JÓ</span>
+                <h3 class="ff-pillar-title" data-cms="c923645d">FittForma Videótár</h3>
+                <p class="ff-pillar-desc" data-cms="cdf868da">Alakformáló, zsírégető kardió, has &amp; core, gerinc &amp; mobilitás, valamint 15–20 perces expressz és 60 perces teljes órák felvételei egy helyen – hamarosan!</p>
+              </div>
+            </div>
+
+            <blockquote class="rolam-pullquote" style="margin-top: 1.5rem;" data-cms="cb7b2f27">
+              „Motivációs trénerként, egészségfejlesztőként és sportoktatóként abban segítek, hogy megtaláld a testi-lelki egyensúlyt és az egészségtudatos, minőségi élet örömét. Mert az Énidő Neked is jár!”
+            </blockquote>
+
+            <div class="subpage-actions" style="margin-top: 1.5rem;">
+              <a class="btn btn-cta btn-size-large" href="kapcsolat.html" data-cms="c4ecea23">
+                ÉRDEKLŐDÖM / KAPCSOLATFELVÉTEL
+                <span class="btn-end-icon">
+                  <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.5 4.5L21 12M21 12L13.5 19.5M21 12H3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+              </a>
+              <a class="btn btn-stroked btn-size-large" href="index.html" data-cms="c2136fbb">
+                VISSZA A COACHING FŐOLDALRA
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" id="footer-contact">
+    <div class="footer-left">
+      <a aria-label="Ugrás a főoldalra" class="footer-script-logo-link" href="index.html#hero">
+        <img src="assets/images/gabi-footer-logo.png?v=2028" alt="Gut Gabi Coaching" class="footer-script-logo-img" data-cms="g74c6fe52a" />
+      </a>
+    </div>
+
+    <div class="footer-right">
+      <div class="footer-columns-grid">
+        <nav class="footer-nav-col" aria-labelledby="footer-page-heading">
+          <span class="footer-nav-heading" id="footer-page-heading" data-cms="gef563a37c">OLDAL</span>
+          <ul class="footer-nav-list">
+            <li class="footer-nav-item"><a class="footer-nav-link" href="rolam.html" data-cms="g1d085e551">Rólam</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="index.html#studio" data-cms="g0c5cbd726">Szolgáltatások</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="videotar.html" data-cms="g0a457eaba">Videótár</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="kapcsolat.html" data-cms="gf8d92c6ec">Kapcsolat</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav-col" aria-labelledby="footer-social-heading">
+          <span class="footer-nav-heading" id="footer-social-heading" data-cms="g2fc6477a3">KÖZÖSSÉG</span>
+          <ul class="footer-nav-list">
+            <li class="footer-nav-item">
+              <a class="footer-nav-link footer-social-link" href="https://www.instagram.com/gutgabii/" target="_blank" rel="noopener noreferrer" data-cms="g1c24d1a47">
+                <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                Instagram
+              </a>
+            </li>
+            <li class="footer-nav-item">
+              <a class="footer-nav-link footer-social-link" href="https://www.facebook.com/gutgabi?locale=hu_HU" target="_blank" rel="noopener noreferrer" data-cms="g6d9d8f648">
+                <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+                Facebook
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav-col" aria-labelledby="footer-legal-heading">
+          <span class="footer-nav-heading" id="footer-legal-heading" data-cms="g0284c19ed">JOGI INFORMÁCIÓK</span>
+          <ul class="footer-nav-list">
+            <li class="footer-nav-item"><a class="footer-nav-link" href="aszf.html" data-cms="g709e1afc1">ÁSZF</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="adatvedelem.html" data-cms="g202a84a2b">Adatvédelem</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="adatvedelem.html#cookie-kezeles" data-cms="g72f10ff29">Cookie tájékoztató</a></li>
+            <li class="footer-nav-item"><a class="footer-nav-link" href="impresszum.html" data-cms="g2438866c1">Impresszum</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <p class="footer-copyright" data-cms="gaebee650b">© 2026 Gut Gabi Coaching – Minden jog fenntartva.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVITY SCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      const headerWrapper = document.getElementById('app-header');
+      const menuBtn = document.getElementById('menu-toggle-btn');
+      const headerBackdrop = document.getElementById('header-backdrop');
+      const headerMenu = document.getElementById('header-menu');
+
+      function setMenuOpen(open) {
+        headerWrapper.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        headerMenu.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = headerWrapper.classList.contains('menu-open');
+          setMenuOpen(!isOpen);
+        });
+      }
+
+      if (headerBackdrop) {
+        headerBackdrop.addEventListener('click', () => setMenuOpen(false));
+      }
+
+      headerMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+    })();
+  </script>
+<script src="/_cms/site-forms.js" defer></script>
+</body>
+</html>
