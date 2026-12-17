@@ -7,7 +7,7 @@
   <meta name="description" content="Gut Gabi Coaching Zárt Tagsági Videótár – Online képzések, Reziliencia Akadémia modulok, tréningek, workshopok és FittForma edzések." />
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2096" />
   <link rel="apple-touch-icon" href="assets/images/favicon.png?v=2096" />
-  <link rel="stylesheet" href="styles.css?v=2094" />
+  <link rel="stylesheet" href="styles.css?v=2095" />
   <link rel="stylesheet" href="responsive-heroes.css?v=1" />
 </head>
 <body class="subpage-body">
@@ -277,6 +277,8 @@
           </button>
         </div>
 
+        <div class="videotar-main-blocks" id="video-main-blocks" role="tablist" aria-label="Fő kategóriák"></div>
+
         <div class="videotar-controls-bar" role="search" aria-label="Videótár szűrése és keresése">
           <div class="videotar-search-box">
             <svg class="videotar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
@@ -286,7 +288,7 @@
             <input type="search" id="video-search-input" placeholder="Keresés cím vagy kategória alapján (pl. tabata, alakformáló, motiváció)..." aria-label="Keresés a videók között" />
           </div>
 
-          <div class="videotar-category-pills" id="video-cat-pills" role="tablist" aria-label="Kategóriák"></div>
+          <div class="videotar-category-pills" id="video-cat-pills" role="tablist" aria-label="Torna típusok"></div>
         </div>
 
         <div class="videotar-results-status">
@@ -509,37 +511,122 @@
         el.style.color = isOk ? '#065F46' : '#7A271A';
       }
 
-      // Videók betöltése és szűrése
+      // Videók betöltése és szűrése (3 fő blokk: Mozgás, Motiváció, Receptek + Mozgáson belüli szűrők)
       var allVideos = [];
-      var allCollections = [];
-      var activeCol = 'all';
+      var activeBlock = 'mozgas';
+      var activeSub = 'all';
+      var mainBlocksWrap = document.getElementById('video-main-blocks');
       var catPillsWrap = document.getElementById('video-cat-pills');
       var videoGrid = document.getElementById('video-grid');
       var searchInput = document.getElementById('video-search-input');
       var countLabel = document.getElementById('video-count-label');
       var emptyState = document.getElementById('video-empty-state');
 
+      var MOZGAS_SUBFILTERS = [
+        { key: 'all', label: 'Összes torna' },
+        { key: 'alakformalo', label: 'Alakformáló torna' },
+        { key: 'kardio', label: 'Kardió' },
+        { key: 'step', label: 'Step' },
+        { key: 'tabata', label: 'Tabata' },
+        { key: 'mini', label: 'Mini' },
+        { key: 'stretching', label: 'Stretching' }
+      ];
+
+      function normalizeCat(name) {
+        return (name || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim();
+      }
+
+      function getVideoBlock(v) {
+        var norm = normalizeCat(v.collectionName);
+        if (norm.indexOf('motivacio') !== -1) return 'motivacio';
+        if (norm.indexOf('recept') !== -1) return 'receptek';
+        return 'mozgas';
+      }
+
+      function getMozgasSubKey(v) {
+        var norm = normalizeCat(v.collectionName);
+        if (norm.indexOf('alakformalo') !== -1) return 'alakformalo';
+        if (norm.indexOf('kardio') !== -1) return 'kardio';
+        if (norm === 'step' || norm.indexOf('step') !== -1) return 'step';
+        if (norm.indexOf('tabata') !== -1) return 'tabata';
+        if (norm === 'mini' || norm.indexOf('mini') !== -1) return 'mini';
+        if (norm.indexOf('strech') !== -1 || norm.indexOf('stretch') !== -1) return 'stretching';
+        return 'other';
+      }
+
       function renderLibraryFilters() {
-        var html = '<button type="button" class="videotar-cat-pill' + (activeCol === 'all' ? ' is-active' : '') + '" data-cat="all">Összes (' + allVideos.length + ')</button>';
-        allCollections.forEach(function (c) {
-          html += '<button type="button" class="videotar-cat-pill' + (activeCol === c.id ? ' is-active' : '') + '" data-cat="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + ' (' + c.count + ')</button>';
+        var blockCounts = { mozgas: 0, motivacio: 0, receptek: 0 };
+        var subCounts = { all: 0, alakformalo: 0, kardio: 0, step: 0, tabata: 0, mini: 0, stretching: 0 };
+
+        allVideos.forEach(function (v) {
+          var blk = getVideoBlock(v);
+          blockCounts[blk] = (blockCounts[blk] || 0) + 1;
+          if (blk === 'mozgas') {
+            subCounts.all += 1;
+            var sk = getMozgasSubKey(v);
+            if (subCounts[sk] !== undefined) subCounts[sk] += 1;
+          }
         });
-        catPillsWrap.innerHTML = html;
-        catPillsWrap.querySelectorAll('.videotar-cat-pill').forEach(function (btn) {
+
+        var mainDefs = [
+          { key: 'mozgas', label: 'Mozgás', sub: 'Összes torna és edzés' },
+          { key: 'motivacio', label: 'Motiváció', sub: 'Lelki feltöltődés és gondolatok' },
+          { key: 'receptek', label: 'Receptek', sub: 'FittForma finomságok' }
+        ];
+
+        mainBlocksWrap.innerHTML = mainDefs.map(function (b) {
+          var isAct = activeBlock === b.key;
+          return (
+            '<button type="button" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '" class="videotar-main-block-btn' + (isAct ? ' is-active' : '') + '" data-block="' + b.key + '">' +
+              '<span class="videotar-main-block-title">' + b.label + ' <span class="videotar-main-block-count">(' + (blockCounts[b.key] || 0) + ')</span></span>' +
+              '<span class="videotar-main-block-sub">' + b.sub + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        mainBlocksWrap.querySelectorAll('.videotar-main-block-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            activeCol = btn.getAttribute('data-cat');
+            activeBlock = btn.getAttribute('data-block');
+            activeSub = 'all';
             renderLibraryFilters();
             renderVideos();
           });
         });
+
+        if (activeBlock === 'mozgas') {
+          catPillsWrap.hidden = false;
+          catPillsWrap.innerHTML = MOZGAS_SUBFILTERS.map(function (f) {
+            var cnt = subCounts[f.key] || 0;
+            return '<button type="button" role="tab" aria-selected="' + (activeSub === f.key ? 'true' : 'false') + '" class="videotar-cat-pill' + (activeSub === f.key ? ' is-active' : '') + '" data-sub="' + f.key + '">' + f.label + ' (' + cnt + ')</button>';
+          }).join('');
+
+          catPillsWrap.querySelectorAll('.videotar-cat-pill').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              activeSub = btn.getAttribute('data-sub');
+              renderLibraryFilters();
+              renderVideos();
+            });
+          });
+        } else {
+          catPillsWrap.hidden = true;
+          catPillsWrap.innerHTML = '';
+        }
       }
 
       function renderVideos() {
         var q = (searchInput.value || '').trim().toLowerCase();
         var filtered = allVideos.filter(function (v) {
-          var matchCol = activeCol === 'all' || v.collectionId === activeCol;
+          var matchBlock = getVideoBlock(v) === activeBlock;
+          if (!matchBlock) return false;
+          if (activeBlock === 'mozgas' && activeSub !== 'all') {
+            if (getMozgasSubKey(v) !== activeSub) return false;
+          }
           var matchQ = !q || v.title.toLowerCase().includes(q) || v.collectionName.toLowerCase().includes(q);
-          return matchCol && matchQ;
+          return matchQ;
         });
 
         countLabel.textContent = filtered.length + ' videóanyag megjelenítve';
@@ -566,7 +653,8 @@
       searchInput.addEventListener('input', renderVideos);
       document.getElementById('reset-filters-btn').addEventListener('click', function () {
         searchInput.value = '';
-        activeCol = 'all';
+        activeBlock = 'mozgas';
+        activeSub = 'all';
         renderLibraryFilters();
         renderVideos();
       });
@@ -616,7 +704,6 @@
           .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (res) {
             if (!res.ok) throw new Error((res.d && res.d.error) || 'Hiba a videók betöltésekor.');
-            allCollections = res.d.collections || [];
             allVideos = res.d.videos || [];
             renderLibraryFilters();
             renderVideos();

@@ -4191,6 +4191,63 @@ a.kapcsolat-info-card:hover {
   display: block;
 }
 
+.videotar-main-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .videotar-main-blocks {
+    grid-template-columns: 1fr;
+  }
+}
+
+.videotar-main-block-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(37, 37, 37, 0.16);
+  background-color: #fdf4dc;
+  color: #252525;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.videotar-main-block-btn:hover {
+  border-color: #B88E1E;
+}
+
+.videotar-main-block-btn.is-active {
+  background: linear-gradient(135deg, #D4AF37 0%, #ECD06F 50%, #C59B27 100%);
+  border-color: #B88E1E;
+  box-shadow: 0 8px 20px -10px rgba(184, 142, 30, 0.55);
+}
+
+.videotar-main-block-title {
+  font-family: var(--font-cormorant);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.videotar-main-block-count {
+  font-family: var(--font-inter);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.videotar-main-block-sub {
+  font-family: var(--font-inter);
+  font-size: 0.78rem;
+  color: rgba(37, 37, 37, 0.75);
+}
+
 .videotar-controls-bar {
   display: flex;
   flex-direction: column;
@@ -4203,9 +4260,8 @@ a.kapcsolat-info-card:hover {
 
 @media (min-width: 1024px) {
   .videotar-controls-bar {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
     padding: 1.25rem 1.5rem;
   }
 }
