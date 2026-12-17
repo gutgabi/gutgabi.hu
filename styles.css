@@ -5812,8 +5812,54 @@ html[data-dark-footer="true"] .site-footer .footer-bottom-bar {
   margin: 0;
 }
 
+/* ==========================================================================
+   MOBILE RESPONSIVE OVERRIDES (<= 640px) — Prevent grid blowout & button clipping
+   ========================================================================== */
+.reziliencia-split-grid > *,
+.reziliencia-left-col,
+.reziliencia-pillar-card,
+.tk-info-collector-card > *,
+.tk-visual-grid > * {
+  min-width: 0;
+}
 
+@media (max-width: 640px) {
+  .btn,
+  .btn-cta,
+  .btn-pill,
+  .btn-stroked,
+  .btn-stroked-light,
+  .tk-subpage-link-btn,
+  .tk-select-chip,
+  .reziliencia-jump-pill,
+  .styles_option__jV_lg .styles_optionContent__TUDFM .btn {
+    white-space: normal;
+    max-width: 100%;
+    height: auto;
+    text-align: center;
+    line-height: 1.3;
+    flex-shrink: 1;
+    overflow-wrap: break-word;
+  }
 
+  .btn-size-large {
+    padding: 0.9rem 1.15rem;
+  }
 
+  .tk-info-collector-card,
+  .reziliencia-pillar-card {
+    padding: 1.5rem 1.1rem;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 
+  .tk-chip-selector {
+    max-width: 100%;
+  }
+
+  .subpage-actions {
+    width: 100%;
+    max-width: 100%;
+  }
+}
 
