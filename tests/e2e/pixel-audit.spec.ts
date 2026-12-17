@@ -215,6 +215,14 @@ test.describe('Gut Gabi (gutgabi.hu) – Pixel-Nazi & Mobile Layout Audit', () =
     await expect(pwInput).toHaveAttribute('type', 'password');
     await page.locator('#videotar-login-form button[type="submit"]').click();
     await expect(page.locator('#videotar-login-form .field-error-msg')).toHaveCount(2);
+
+    // Elfelejtett jelszó + Regisztráció fül váltás láthatósága ([hidden] CSS fix)
+    await expect(page.locator('#videotar-register-form')).toBeHidden();
+    await page.locator('#open-forgot-btn').click();
+    await expect(page.locator('#videotar-login-form')).toBeHidden();
+    await expect(page.locator('#videotar-forgot-form')).toBeVisible();
+    await page.locator('#back-to-login-from-forgot').click();
+    await expect(page.locator('#videotar-login-form')).toBeVisible();
   });
 
   test('4. Security & Cloudflare _headers / sitemap / robots & jogi adatok ellenőrzés', async () => {

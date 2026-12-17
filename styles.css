@@ -6045,6 +6045,10 @@ html[data-dark-footer="true"] .site-footer .footer-bottom-bar {
 /* ==========================================================================
    VIDEÓTÁR AUTH TABS, REAL BUNNY PLAYER & 1-CLICK ADMIN UI
    ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
 .vt-auth-tabs {
   display: flex;
   gap: 0.45rem;
