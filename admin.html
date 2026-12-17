@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Videótár Tagkezelő Admin | Gut Gabi</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2096" />
+  <link rel="stylesheet" href="styles.css?v=2090" />
+</head>
+<body class="subpage-body">
+  <div class="app-header-wrapper is-scrolled subpage-header">
+    <div class="app-header-stack">
+      <header class="app-header">
+        <div class="header-logo-area">
+          <a aria-label="Vissza a főoldalra" class="header-logo-link" href="index.html">
+            <img src="assets/images/gabi-footer-logo.png?v=2028" alt="Gut Gabi Coaching" class="header-script-logo" />
+          </a>
+        </div>
+        <nav class="maya-nav-links" aria-label="Admin navigáció">
+          <a href="videotar.html" class="maya-nav-item">VIDEÓTÁR MEGTEKINTÉSE</a>
+          <a href="index.html" class="btn btn-pill btn-size-medium maya-nav-cta">FŐOLDAL</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <main class="subpage-main" style="padding-top: 6rem;">
+    <div class="admin-wrap">
+      <!-- 1. ADMIN BELÉPÉS -->
+      <section class="admin-card" id="admin-login-view" style="max-width: 460px; margin: 2rem auto;">
+        <p class="promo-eyebrow">GUT GABI ADMIN</p>
+        <h1 class="typo-editorial-h2" style="margin: 0 0 0.5rem;">Videótár Tagkezelő</h1>
+        <p class="subpage-body-text" style="margin-bottom: 1.25rem;">Lépj be az admin jelszóval a tagok jóváhagyásához.</p>
+        <form id="admin-login-form" style="display:flex;flex-direction:column;gap:1rem;" novalidate>
+          <div class="videotar-field">
+            <label for="admin-password">Admin jelszó</label>
+            <div class="pw-input-wrap">
+              <input type="password" id="admin-password" placeholder="••••••••" autocomplete="current-password" required />
+              <button type="button" class="pw-toggle-btn" id="toggle-admin-pw" aria-label="Jelszó megjelenítése" aria-pressed="false">
+                <svg class="pw-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="pw-icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div id="admin-login-err" class="field-error-msg" role="alert" hidden></div>
+          <button type="submit" class="btn btn-cta btn-size-large">BELÉPÉS AZ ADMINBA</button>
+        </form>
+      </section>
+
+      <!-- 2. TAGKEZELŐ PULT -->
+      <section id="admin-dashboard-view" hidden>
+        <div class="videotar-topbar" style="margin-bottom: 1rem;">
+          <div>
+            <p class="promo-eyebrow">GUT GABI VIDEÓTÁR · TAGOK KEZELÉSE</p>
+            <h1 class="typo-editorial-h1 subpage-title" style="margin:0;">Tagok és jóváhagyások</h1>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            <button type="button" class="btn btn-cta btn-size-medium" id="open-new-member-btn">+ ÚJ TAG FELVÉTELE</button>
+            <button type="button" class="btn btn-stroked btn-size-medium" id="admin-logout-btn">KIJELENTKEZÉS</button>
+          </div>
+        </div>
+
+        <div class="admin-stats">
+          <div class="admin-stat-box">
+            <div class="admin-stat-label">Jóváhagyásra vár</div>
+            <div class="admin-stat-num" id="stat-pending">0</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-label">Aktív tagok</div>
+            <div class="admin-stat-num" id="stat-active">0</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-label">Lejárt / Tiltott</div>
+            <div class="admin-stat-num" id="stat-expired">0</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-label">Összes regisztrált</div>
+            <div class="admin-stat-num" id="stat-total">0</div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-toolbar">
+            <div class="videotar-category-pills" role="tablist">
+              <button type="button" class="videotar-cat-pill is-active" data-filter="all">Összes</button>
+              <button type="button" class="videotar-cat-pill" data-filter="pending">Jóváhagyásra vár</button>
+              <button type="button" class="videotar-cat-pill" data-filter="active">Aktív</button>
+              <button type="button" class="videotar-cat-pill" data-filter="inactive">Lejárt / Tiltott</button>
+            </div>
+            <input type="search" id="admin-search" class="kapcsolat-input" placeholder="Keresés név vagy e-mail alapján..." style="max-width: 300px;" />
+          </div>
+
+          <div class="admin-members-list" id="admin-members-list"></div>
+          <p id="admin-empty-msg" style="margin:1.5rem 0 0;text-align:center;color:#5A4E3C;" hidden>Nincs a szűrésnek megfelelő tag.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ÚJ TAG MODAL -->
+    <div class="gg-confirm-backdrop" id="new-member-modal" hidden role="dialog" aria-modal="true" aria-labelledby="new-member-title">
+      <div class="gg-confirm-modal">
+        <button type="button" class="gg-confirm-close" id="close-new-member-x" aria-label="Bezárás">✕</button>
+        <h3 class="gg-confirm-title" id="new-member-title">Új tag kézi felvétele</h3>
+        <form id="new-member-form" style="display:flex;flex-direction:column;gap:0.85rem;" novalidate>
+          <div class="vt-field-grid">
+            <div class="kapcsolat-field">
+              <label class="kapcsolat-label" for="nm-last">Vezetéknév *</label>
+              <input type="text" id="nm-last" class="kapcsolat-input" required />
+            </div>
+            <div class="kapcsolat-field">
+              <label class="kapcsolat-label" for="nm-first">Keresztnév *</label>
+              <input type="text" id="nm-first" class="kapcsolat-input" required />
+            </div>
+          </div>
+          <div class="kapcsolat-field">
+            <label class="kapcsolat-label" for="nm-email">E-mail-cím *</label>
+            <input type="email" id="nm-email" class="kapcsolat-input" required />
+          </div>
+          <div class="kapcsolat-field">
+            <label class="kapcsolat-label" for="nm-phone">Telefonszám</label>
+            <input type="tel" id="nm-phone" class="kapcsolat-input" />
+          </div>
+          <div class="kapcsolat-field">
+            <label class="kapcsolat-label" for="nm-pass">Kezdő jelszó (min. 8 karakter) *</label>
+            <input type="text" id="nm-pass" class="kapcsolat-input" required />
+          </div>
+          <div class="kapcsolat-field">
+            <label class="kapcsolat-label" for="nm-days">Kezdő jogosultság</label>
+            <select id="nm-days" class="kapcsolat-select">
+              <option value="30">Aktív (+30 nap)</option>
+              <option value="0">Korlátlan (nincs lejárat)</option>
+              <option value="-1">Csak fiók (még nincs jóváhagyva)</option>
+            </select>
+          </div>
+          <div id="nm-err" class="field-error-msg" role="alert" hidden></div>
+          <button type="submit" class="btn btn-cta btn-size-medium">TAG MENTÉSE</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var loginView = document.getElementById('admin-login-view');
+      var dashView = document.getElementById('admin-dashboard-view');
+      var pwInp = document.getElementById('admin-password');
+      var togglePw = document.getElementById('toggle-admin-pw');
+      var allMembers = [];
+      var currentFilter = 'all';
+
+      togglePw.addEventListener('click', function () {
+        var hidden = pwInp.getAttribute('type') === 'password';
+        pwInp.setAttribute('type', hidden ? 'text' : 'password');
+        togglePw.setAttribute('aria-pressed', String(hidden));
+        togglePw.querySelector('.pw-icon-eye').hidden = hidden;
+        togglePw.querySelector('.pw-icon-eye-off').hidden = !hidden;
+      });
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function badgeFor(m) {
+        if (m.blocked) return '<span class="admin-badge admin-badge--blocked">Letiltva</span>';
+        if (m.active) return '<span class="admin-badge admin-badge--active">Aktív' + (m.accessUntil ? ' (' + escapeHtml(m.accessUntil) + '-ig)' : ' (Korlátlan)') + '</span>';
+        if (m.videoAccess) return '<span class="admin-badge admin-badge--expired">Lejárt (' + escapeHtml(m.accessUntil || '') + ')</span>';
+        return '<span class="admin-badge admin-badge--pending">Jóváhagyásra vár</span>';
+      }
+
+      function renderStats() {
+        var pending = 0, active = 0, inactive = 0;
+        allMembers.forEach(function (m) {
+          if (m.active) active++;
+          else if (!m.blocked && !m.videoAccess) pending++;
+          else inactive++;
+        });
+        document.getElementById('stat-pending').textContent = String(pending);
+        document.getElementById('stat-active').textContent = String(active);
+        document.getElementById('stat-expired').textContent = String(inactive);
+        document.getElementById('stat-total').textContent = String(allMembers.length);
+      }
+
+      function renderMembers() {
+        var q = (document.getElementById('admin-search').value || '').trim().toLowerCase();
+        var filtered = allMembers.filter(function (m) {
+          var matchFilter = true;
+          if (currentFilter === 'pending') matchFilter = !m.blocked && !m.videoAccess;
+          else if (currentFilter === 'active') matchFilter = m.active;
+          else if (currentFilter === 'inactive') matchFilter = m.blocked || (m.videoAccess && !m.active);
+          var txt = (m.lastName + ' ' + m.firstName + ' ' + m.email + ' ' + (m.phone || '')).toLowerCase();
+          return matchFilter && (!q || txt.includes(q));
+        });
+
+        var list = document.getElementById('admin-members-list');
+        document.getElementById('admin-empty-msg').hidden = filtered.length > 0;
+        list.innerHTML = filtered.map(function (m) {
+          var blockAction = m.blocked ? 'unblock' : 'block';
+          var blockLabel = m.blocked ? 'Feloldás' : 'Tiltás';
+          return (
+            '<div class="admin-member-row" data-id="' + escapeHtml(m.id) + '">' +
+              '<div class="admin-member-info">' +
+                '<div class="admin-member-name">' + escapeHtml(m.lastName) + ' ' + escapeHtml(m.firstName) + ' ' + badgeFor(m) + '</div>' +
+                '<div class="admin-member-meta">' +
+                  escapeHtml(m.email) + (m.phone ? ' · ' + escapeHtml(m.phone) : '') +
+                  (m.note ? '<br/><em>Megjegyzés: ' + escapeHtml(m.note) + '</em>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="admin-member-actions">' +
+                '<button type="button" class="admin-mini-btn admin-mini-btn--primary" data-act="approve_30">+30 nap jóváhagyás</button>' +
+                '<button type="button" class="admin-mini-btn" data-act="approve_unlimited">Korlátlan</button>' +
+                '<button type="button" class="admin-mini-btn" data-act="update_note">Megjegyzés</button>' +
+                '<button type="button" class="admin-mini-btn admin-mini-btn--danger" data-act="' + blockAction + '">' + blockLabel + '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function loadMembers() {
+        fetch('/api/admin/members')
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.d.error);
+            allMembers = res.d.members || [];
+            renderStats();
+            renderMembers();
+          })
+          .catch(function () {});
+      }
+
+      function checkAdmin() {
+        fetch('/api/admin/login')
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.authenticated) {
+              loginView.hidden = true;
+              dashView.hidden = false;
+              loadMembers();
+            } else {
+              loginView.hidden = false;
+              dashView.hidden = true;
+            }
+          });
+      }
+      checkAdmin();
+
+      document.getElementById('admin-login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('admin-login-err');
+        fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pwInp.value }),
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.d.error || 'Hibás jelszó.');
+            err.hidden = true;
+            pwInp.value = '';
+            checkAdmin();
+          })
+          .catch(function (e2) { err.textContent = e2.message; err.hidden = false; });
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', function () {
+        fetch('/api/admin/logout', { method: 'POST' }).finally(checkAdmin);
+      });
+
+      document.querySelectorAll('[data-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          currentFilter = btn.getAttribute('data-filter');
+          renderMembers();
+        });
+      });
+
+      document.getElementById('admin-search').addEventListener('input', renderMembers);
+
+      document.getElementById('admin-members-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        var row = btn.closest('.admin-member-row');
+        var id = row.getAttribute('data-id');
+        var act = btn.getAttribute('data-act');
+        var payload = { id: id, action: act };
+        if (act === 'update_note') {
+          var m = allMembers.find(function (x) { return x.id === id; });
+          var note = window.prompt('Megjegyzés ehhez a taghoz:', (m && m.note) || '');
+          if (note === null) return;
+          payload.note = note;
+        }
+        btn.disabled = true;
+        fetch('/api/admin/members', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+          .then(function (r) { return r.json(); })
+          .then(function () { loadMembers(); })
+          .finally(function () { btn.disabled = false; });
+      });
+
+      var nmModal = document.getElementById('new-member-modal');
+      document.getElementById('open-new-member-btn').addEventListener('click', function () { nmModal.hidden = false; });
+      document.getElementById('close-new-member-x').addEventListener('click', function () { nmModal.hidden = true; });
+      document.getElementById('new-member-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('nm-err');
+        fetch('/api/admin/members', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'create_member',
+            lastName: document.getElementById('nm-last').value.trim(),
+            firstName: document.getElementById('nm-first').value.trim(),
+            email: document.getElementById('nm-email').value.trim(),
+            phone: document.getElementById('nm-phone').value.trim(),
+            password: document.getElementById('nm-pass').value,
+            days: Number(document.getElementById('nm-days').value),
+          }),
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.d.error || 'Nem sikerült menteni.');
+            err.hidden = true;
+            e.target.reset();
+            nmModal.hidden = true;
+            loadMembers();
+          })
+          .catch(function (e2) { err.textContent = e2.message; err.hidden = false; });
+      });
+    })();
+  </script>
+</body>
+</html>

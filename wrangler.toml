@@ -1,0 +1,8 @@
+name = "gutgabi-hu"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gutgabi-db"
+database_id = "a0c12958-99d3-4568-b79d-8b0ee06d13e1"

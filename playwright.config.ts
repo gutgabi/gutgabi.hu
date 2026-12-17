@@ -15,9 +15,9 @@ export default defineConfig({
     channel: 'chrome',
   },
   webServer: {
-    command: 'python -m http.server 8792 --bind 127.0.0.1',
+    command: 'npx wrangler pages dev . --port 8792 --ip 127.0.0.1',
     url: 'http://127.0.0.1:8792/index.html',
     reuseExistingServer: !process.env.CI,
-    timeout: 20_000,
+    timeout: 45_000,
   },
 });

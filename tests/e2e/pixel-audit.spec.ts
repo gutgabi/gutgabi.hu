@@ -31,6 +31,7 @@ const KEY_PAGES = [
   'aszf.html',
   'adatvedelem.html',
   'impresszum.html',
+  'admin.html',
 ];
 
 test.describe('Gut Gabi (gutgabi.hu) – Pixel-Nazi & Mobile Layout Audit', () => {
@@ -219,6 +220,7 @@ test.describe('Gut Gabi (gutgabi.hu) – Pixel-Nazi & Mobile Layout Audit', () =
   test('4. Security & Cloudflare _headers / sitemap / robots & jogi adatok ellenőrzés', async () => {
     const headers = fs.readFileSync(path.join(ROOT, '_headers'), 'utf-8');
     expect(headers).toContain("font-src 'self' data:");
+    expect(headers).toContain('https://iframe.mediadelivery.net');
     expect(headers).toContain('Strict-Transport-Security:');
     expect(headers).toContain('X-Frame-Options: DENY');
     expect(headers).toContain('X-Content-Type-Options: nosniff');
@@ -229,6 +231,7 @@ test.describe('Gut Gabi (gutgabi.hu) – Pixel-Nazi & Mobile Layout Audit', () =
 
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf-8');
     for (const file of ALL_HTML_PAGES) {
+      if (file === 'admin.html') continue;
       const url = file === 'index.html' ? 'https://www.gutgabi.hu/' : `https://www.gutgabi.hu/${file}`;
       expect(sitemap).toContain(url);
     }
@@ -238,5 +241,65 @@ test.describe('Gut Gabi (gutgabi.hu) – Pixel-Nazi & Mobile Layout Audit', () =
       expect(html).not.toMatch(/Netezis|Magyar Posta|wp-content\/uploads/i);
       expect(html).toContain('Cloudflare');
     }
+  });
+
+  test('5. Teljes Videótár D1 regisztráció + Admin 1-kattintásos jóváhagyás + Bunny Stream lejátszás', async ({ page }) => {
+    const testEmail = `e2e.${Date.now()}@example.com`;
+
+    // 1. Tag regisztrál a Videótárban (helyi Cloudflare D1-be ment)
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/videotar.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#tab-btn-register').click();
+    await page.locator('#reg-lastname').fill('Teszt');
+    await page.locator('#reg-firstname').fill('Borbála');
+    await page.locator('#reg-email').fill(testEmail);
+    await page.locator('#reg-phone').fill('+36301234567');
+    await page.locator('#reg-password').fill('TitkosJelszo123!');
+    await page.locator('#reg-password2').fill('TitkosJelszo123!');
+    await page.locator('#reg-consent').check();
+    await page.locator('#videotar-register-form button[type="submit"]').click();
+
+    await expect(page.locator('#pending-view')).toBeVisible();
+    await expect(page.locator('#pending-title')).toContainText('Borbála');
+
+    // 2. Gabi belép az Adminba és 1 kattintással (+30 nap) jóváhagyja
+    await page.goto('/admin.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#admin-password').fill('GutGabiLocalAdmin2026!');
+    await page.locator('#admin-login-form button[type="submit"]').click();
+    await expect(page.locator('#admin-dashboard-view')).toBeVisible();
+
+    const memberRow = page.locator('.admin-member-row', { hasText: testEmail });
+    await expect(memberRow).toBeVisible();
+    await expect(memberRow).toContainText('Jóváhagyásra vár');
+    await memberRow.locator('[data-act="approve_30"]').click();
+    await expect(memberRow).toContainText('Aktív');
+
+    // 3. Tag visszatér a Videótárba -> megnyílik a valós Bunny (826224) videótár + lejátszó
+    await page.goto('/videotar.html', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#library-view')).toBeVisible();
+    await expect(page.locator('#video-grid .video-card').first()).toBeVisible({ timeout: 20_000 });
+    const count = await page.locator('#video-grid .video-card').count();
+    expect(count).toBeGreaterThan(20);
+
+    // Kattintás az első videóra -> tokenizált Bunny iframe betöltődik
+    await page.locator('#video-grid .video-watch-btn').first().click();
+    await expect(page.locator('#video-modal')).toBeVisible();
+    await expect(page.locator('#modal-video-iframe')).toHaveAttribute(
+      'src',
+      /^https:\/\/iframe\.mediadelivery\.net\/embed\/826224\/.+\?token=.+&expires=/
+    );
+    await page.locator('#close-video-modal').click();
+    await expect(page.locator('#video-modal')).toBeHidden();
+
+    // 4. Teszt felhasználó takarítása admin API-n keresztül
+    await page.goto('/admin.html', { waitUntil: 'domcontentloaded' });
+    const memberId = await memberRow.getAttribute('data-id');
+    await page.evaluate(async (id) => {
+      await fetch('/api/admin/members', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, action: 'delete' }),
+      });
+    }, memberId);
   });
 });
