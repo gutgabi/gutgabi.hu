@@ -1,15 +1,23 @@
-/* Gut Gabi – űrlapok továbbítása a szerverre (Resend e-mail).
-   A meglévő oldal-szkriptek (sikerüzenetek) változatlanul futnak; ez csak "rácsatlakozik". */
+/* Gut Gabi – űrlap validáció, hibaüzenetek, felugró visszaigazolás és szerveroldali továbbítás (/api/form). */
 (function () {
   var FORMS = {
     'kapcsolat-main-form': true,
     'tk-info-form': true,
   };
 
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function labelFor(form, el) {
     if (el.id) {
       var l = form.querySelector('label[for="' + el.id + '"]');
-      if (l) return l.textContent.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+      if (l) return l.textContent.replace(/\*/g, '').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim();
     }
     var ph = el.getAttribute('placeholder');
     if (ph) return ph.replace(/\*/g, '').replace(/\(.*?\)/g, '').trim();
@@ -17,8 +25,90 @@
   }
 
   function formKey(form) {
-    if (form.id && FORMS[form.id]) return form.id;
-    if (form.hasAttribute('data-cal-form')) return 'cal-booking';
+    if (form && form.id && FORMS[form.id]) return form.id;
+    return null;
+  }
+
+  function fieldHost(el) {
+    if (el.type === 'checkbox') return el.closest('.kapcsolat-consent-row') || el.parentElement;
+    return el.closest('.kapcsolat-field, .cal-field') || el.parentElement;
+  }
+
+  function setFieldError(el, msg) {
+    var host = fieldHost(el);
+    if (!host) return;
+    var target = el.type === 'checkbox' ? host : el;
+    var existing = host.querySelector('.field-error-msg');
+    if (msg) {
+      target.classList.add('is-invalid');
+      el.setAttribute('aria-invalid', 'true');
+      if (!existing) {
+        existing = document.createElement('div');
+        existing.className = 'field-error-msg';
+        existing.setAttribute('role', 'alert');
+        host.appendChild(existing);
+      }
+      existing.textContent = msg;
+    } else {
+      target.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+      if (existing) existing.remove();
+    }
+  }
+
+  function validateField(el) {
+    var val = (el.value || '').trim();
+    var name = (el.name || '').toLowerCase();
+    var type = (el.type || '').toLowerCase();
+
+    if (type === 'checkbox') {
+      if (el.hasAttribute('required') && !el.checked) {
+        return 'A beküldéshez el kell fogadnod az adatkezelési tájékoztatót!';
+      }
+      return '';
+    }
+
+    if (el.hasAttribute('required') && !val) {
+      if (name === 'last_name') return 'Kérlek, add meg a vezetékneved!';
+      if (name === 'first_name') return 'Kérlek, add meg a keresztneved!';
+      if (type === 'email' || name === 'email') return 'Kérlek, add meg az e-mail-címedet!';
+      if (type === 'tel' || name === 'phone') return 'Kérlek, add meg a telefonszámodat!';
+      return 'Ez a mező kötelező.';
+    }
+
+    if (val && (type === 'email' || name === 'email')) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        return 'Kérlek, adj meg egy érvényes e-mail-címet (pl. nev@pelda.hu)!';
+      }
+    }
+
+    if (val && (type === 'tel' || name === 'phone')) {
+      var digits = val.replace(/\D/g, '');
+      if (digits.length < 7) {
+        return 'Kérlek, adj meg egy érvényes telefonszámot (legalább 7 számjegy)!';
+      }
+    }
+
+    return '';
+  }
+
+  function validateForm(form) {
+    var els = form.querySelectorAll('input, textarea, select');
+    var firstInvalid = null;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var t = (el.type || '').toLowerCase();
+      if (t === 'submit' || t === 'button' || t === 'hidden') continue;
+      var msg = validateField(el);
+      setFieldError(el, msg);
+      if (msg && !firstInvalid) firstInvalid = el;
+    }
+    return firstInvalid;
+  }
+
+  function successBox(key) {
+    if (key === 'kapcsolat-main-form') return document.getElementById('kapcsolat-success-box');
+    if (key === 'tk-info-form') return document.getElementById('tk-info-success');
     return null;
   }
 
@@ -46,79 +136,155 @@
       for (var j = 0; j < chips.length; j++) arr.push(chips[j].textContent.trim());
       rows.unshift(['Érdeklődés', arr.join(', ') || '–']);
     }
-    if (key === 'cal-booking') {
-      var root = form.closest('[data-coaching-calendar]') || document;
-      var lbl = root.querySelector('[data-cal-selected-label]');
-      var time = root.querySelector('[data-time].is-selected');
-      var mode = document.querySelector('.coaching-mode-btn.is-active');
-      rows.unshift(['Konzultáció', mode ? mode.getAttribute('data-coaching-mode') : '–']);
-      rows.unshift(['Időpont', (lbl ? lbl.textContent.replace('Kiválasztott nap:', '').trim() : '') + (time ? ' – ' + time.getAttribute('data-time') : '')]);
-    }
     return rows;
   }
 
-  function valid(form, key) {
-    if (key === 'kapcsolat-main-form') {
-      var c = document.getElementById('kapcsolat-consent');
-      var req = form.querySelectorAll('[required]');
-      for (var i = 0; i < req.length; i++) {
-        if (req[i].type === 'checkbox' ? !req[i].checked : !req[i].value.trim()) return false;
-      }
-      return !c || c.checked;
+  function ensureModal() {
+    var backdrop = document.getElementById('gg-confirm-modal');
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement('div');
+    backdrop.id = 'gg-confirm-modal';
+    backdrop.className = 'gg-confirm-backdrop';
+    backdrop.hidden = true;
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'gg-confirm-title');
+    backdrop.innerHTML =
+      '<div class="gg-confirm-modal">' +
+        '<button type="button" class="gg-confirm-close" id="gg-confirm-close-x" aria-label="Bezárás">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
+        '</button>' +
+        '<div class="gg-confirm-icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+        '</div>' +
+        '<h3 class="gg-confirm-title" id="gg-confirm-title"></h3>' +
+        '<div class="gg-confirm-body" id="gg-confirm-body"></div>' +
+        '<div class="gg-confirm-actions">' +
+          '<button type="button" class="btn btn-cta btn-size-medium" id="gg-confirm-ok-btn">RENDBEN, BEZÁROM</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(backdrop);
+
+    function close() {
+      backdrop.hidden = true;
+      document.body.style.overflow = '';
     }
-    var r = form.querySelectorAll('[required]');
-    for (var k = 0; k < r.length; k++) if (!r[k].value.trim()) return false;
-    return true;
+
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) close();
+    });
+    document.getElementById('gg-confirm-close-x').addEventListener('click', close);
+    document.getElementById('gg-confirm-ok-btn').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !backdrop.hidden) close();
+    });
+
+    return backdrop;
   }
 
-  function successBox(form, key) {
-    if (key === 'kapcsolat-main-form') return document.getElementById('kapcsolat-success-box');
-    if (key === 'tk-info-form') return document.getElementById('tk-info-success');
-    var root = form.closest('[data-coaching-calendar]');
-    return root ? root.querySelector('[data-cal-success]') : null;
+  function showConfirmModal(titleHtml, bodyHtml) {
+    var backdrop = ensureModal();
+    document.getElementById('gg-confirm-title').innerHTML = titleHtml;
+    document.getElementById('gg-confirm-body').innerHTML = bodyHtml;
+    backdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var okBtn = document.getElementById('gg-confirm-ok-btn');
+    if (okBtn) setTimeout(function () { okBtn.focus(); }, 30);
   }
 
-  function note(box, html) {
-    if (!box) return;
-    var n = box.querySelector('.gg-form-note');
-    if (!n) { n = document.createElement('div'); n.className = 'gg-form-note'; n.style.marginTop = '0.6rem'; box.appendChild(n); }
-    n.innerHTML = html;
-    box.classList.add('is-visible');
+  function buildSuccessContent(form, key) {
+    var lastName = (form.querySelector('[name="last_name"]') || {}).value || '';
+    var firstName = (form.querySelector('[name="first_name"]') || {}).value || '';
+    var email = (form.querySelector('[name="email"]') || {}).value || '';
+    var phone = (form.querySelector('[name="phone"]') || {}).value || '';
+    var fullName = (lastName.trim() + ' ' + firstName.trim()).trim();
+
+    if (key === 'kapcsolat-main-form') {
+      var prog = (document.getElementById('kapcsolat-program-input') || {}).value || 'Kiválasztott program';
+      var payment = (document.getElementById('kapcsolat-payment') || {}).value || 'Banki átutalás';
+      var title = 'Köszönjük a jelentkezést, ' + escapeHtml(firstName.trim() || fullName) + '!';
+      var body =
+        '<p><strong>A jelentkezésed sikeresen megérkezett!</strong> Hamarosan felvesszük veled a kapcsolatot a megadott elérhetőségeiden (<strong>' + escapeHtml(email.trim()) + '</strong> / ' + escapeHtml(phone.trim()) + ').</p>' +
+        '<p><strong>Választott program:</strong> ' + escapeHtml(prog) + '<br/><strong>Fizetési mód:</strong> ' + escapeHtml(payment) + '</p>' +
+        '<div class="gg-confirm-bank"><strong>Átutalási adatok:</strong> K&amp;H Bank | <strong>10401268-50526869-55891009</strong><br/>Közlemény: <em>' + escapeHtml(fullName + ' – ' + prog) + '</em></div>';
+      return { title: title, body: body, inline: '<strong>' + title + '</strong><br/>' + body };
+    }
+
+    var chips = document.querySelectorAll('#tk-program-chips .tk-select-chip.is-selected');
+    var arr = [];
+    for (var i = 0; i < chips.length; i++) arr.push(chips[i].textContent.trim());
+    var tkTitle = 'Köszönjük az érdeklődést, ' + escapeHtml(firstName.trim() || fullName) + '!';
+    var tkBody =
+      '<p><strong>Üzeneted sikeresen elküldtük!</strong> Hamarosan elküldjük a részletes tájékoztatót a(z) <strong>' + escapeHtml(email.trim()) + '</strong> címre, vagy keresünk telefonon (' + escapeHtml(phone.trim()) + ').</p>' +
+      (arr.length ? '<p><strong>Kiválasztott témák:</strong> ' + escapeHtml(arr.join(', ')) + '</p>' : '');
+    return { title: tkTitle, body: tkBody, inline: '<strong>' + tkTitle + '</strong><br/>' + tkBody };
   }
+
+  // Valós idejű hibatörlés gépeléskor / kattintáskor
+  document.addEventListener('input', function (e) {
+    var form = e.target && e.target.form;
+    if (formKey(form)) setFieldError(e.target, '');
+  });
+  document.addEventListener('change', function (e) {
+    var form = e.target && e.target.form;
+    if (formKey(form)) setFieldError(e.target, '');
+  });
 
   document.addEventListener('submit', function (e) {
     var form = e.target;
     var key = formKey(form);
     if (!key) return;
-    if (!valid(form, key)) return; // az oldal saját szkriptje jelzi a hibát
-    var rows = collect(form, key); // még a form.reset() előtt
-    var payload = { form: key, page: location.pathname, fields: rows };
+    e.preventDefault();
+    e.stopImmediatePropagation();
 
-    // A tájékoztató-kérő űrlapnak nincs saját kezelője – itt kezeljük
-    if (key === 'tk-info-form') {
-      e.preventDefault();
-      var nm = (document.getElementById('tk-name') || {}).value || '';
-      var box0 = successBox(form, key);
-      if (box0) {
-        box0.innerHTML = '<strong>Köszönöm, ' + nm.replace(/</g, '&lt;') + '!</strong><br/>Hamarosan elküldöm a részletes tájékoztatót.';
-        box0.classList.add('is-visible');
+    var box = successBox(key);
+    var firstInvalid = validateForm(form);
+    if (firstInvalid) {
+      if (box) {
+        box.classList.remove('is-visible');
+        box.classList.add('is-visible', 'is-error');
+        box.innerHTML = '<strong>Kérlek, töltsd ki a pirossal jelölt kötelező mezőket!</strong><br/>A beküldéshez a vezetéknév, keresztnév, érvényes e-mail-cím, telefonszám és az adatkezelési nyilatkozat elfogadása szükséges.';
       }
-      setTimeout(function () { form.reset(); }, 0);
+      firstInvalid.focus({ preventScroll: false });
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
     }
 
-    var box = successBox(form, key);
+    var rows = collect(form, key);
+    var payload = { form: key, page: location.pathname, fields: rows };
+    var content = buildSuccessContent(form, key);
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var prevDisabled = submitBtn ? submitBtn.disabled : false;
+    if (submitBtn) submitBtn.disabled = true;
+
     fetch('/api/form', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-      keepalive: true,
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+      })
       .then(function (res) {
-        if (!res.ok) throw new Error(res.j && res.j.error);
-        if (res.j.confirmation) note(box, '<em>Visszaigazoló e-mailt küldtünk a megadott címre.</em>');
+        if (!res.ok) throw new Error((res.j && res.j.error) || 'Hiba történt a küldés során.');
+        if (box) {
+          box.classList.remove('is-error');
+          box.classList.add('is-visible');
+          box.innerHTML = content.inline;
+        }
+        showConfirmModal(content.title, content.body);
+        form.reset();
       })
       .catch(function () {
-        note(box, '<strong>Az üzenet elküldése most nem sikerült.</strong> Kérlek, írj közvetlenül a <a href="mailto:veledegyutt@gutgabi.hu">veledegyutt@gutgabi.hu</a> címre.');
+        if (box) {
+          box.classList.add('is-visible', 'is-error');
+          box.innerHTML = '<strong>Az üzenet elküldése most nem sikerült.</strong><br/>Kérlek, próbáld meg újra, vagy írj közvetlenül a <a href="mailto:veledegyutt@gutgabi.hu" style="text-decoration: underline;">veledegyutt@gutgabi.hu</a> címre, illetve hívj a <a href="tel:+36709424443" style="text-decoration: underline;">+36 70 942 4443</a>-as számon.';
+        }
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = prevDisabled;
       });
   }, true);
 })();

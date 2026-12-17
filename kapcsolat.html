@@ -221,23 +221,28 @@
 
                   <div class="kapcsolat-form-grid">
                     <div class="kapcsolat-field">
-                      <label class="kapcsolat-label" for="kapcsolat-name" data-cms="c2005645">Teljes név *</label>
-                      <input type="text" id="kapcsolat-name" name="name" class="kapcsolat-input" placeholder="Pl. Kovács Anna" required />
+                      <label class="kapcsolat-label" for="kapcsolat-lastname" data-cms="c2005645">Vezetéknév *</label>
+                      <input type="text" id="kapcsolat-lastname" name="last_name" class="kapcsolat-input" placeholder="Pl. Kovács" autocomplete="family-name" required />
                     </div>
 
                     <div class="kapcsolat-field">
-                      <label class="kapcsolat-label" for="kapcsolat-address" data-cms="c334096e">Lakcím *</label>
-                      <input type="text" id="kapcsolat-address" name="address" class="kapcsolat-input" placeholder="Pl. 6726 Szeged, Példa utca 12." required />
-                    </div>
-
-                    <div class="kapcsolat-field">
-                      <label class="kapcsolat-label" for="kapcsolat-phone" data-cms="c3d87889">Telefonszám *</label>
-                      <input type="tel" id="kapcsolat-phone" name="phone" class="kapcsolat-input" placeholder="+36 70 123 4567" required />
+                      <label class="kapcsolat-label" for="kapcsolat-firstname" data-cms="c2005646">Keresztnév *</label>
+                      <input type="text" id="kapcsolat-firstname" name="first_name" class="kapcsolat-input" placeholder="Pl. Anna" autocomplete="given-name" required />
                     </div>
 
                     <div class="kapcsolat-field">
                       <label class="kapcsolat-label" for="kapcsolat-email" data-cms="ca7840da">E-mail-cím *</label>
-                      <input type="email" id="kapcsolat-email" name="email" class="kapcsolat-input" placeholder="pelda@email.hu" required />
+                      <input type="email" id="kapcsolat-email" name="email" class="kapcsolat-input" placeholder="pelda@email.hu" autocomplete="email" required />
+                    </div>
+
+                    <div class="kapcsolat-field">
+                      <label class="kapcsolat-label" for="kapcsolat-phone" data-cms="c3d87889">Telefonszám *</label>
+                      <input type="tel" id="kapcsolat-phone" name="phone" class="kapcsolat-input" placeholder="+36 70 123 4567" autocomplete="tel" required />
+                    </div>
+
+                    <div class="kapcsolat-field is-full">
+                      <label class="kapcsolat-label" for="kapcsolat-address" data-cms="c334096e">Lakcím (opcionális)</label>
+                      <input type="text" id="kapcsolat-address" name="address" class="kapcsolat-input" placeholder="Pl. 6726 Szeged, Példa utca 12." autocomplete="street-address" />
                     </div>
                   </div>
                 </div>
@@ -616,36 +621,11 @@
         });
       }
 
-      if (contactForm && contactSuccess) {
-        contactForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const nameVal = document.getElementById('kapcsolat-name').value.trim();
-          const addressVal = document.getElementById('kapcsolat-address').value.trim();
-          const phoneVal = document.getElementById('kapcsolat-phone').value.trim();
-          const emailVal = document.getElementById('kapcsolat-email').value.trim();
-          const progVal = programInput ? programInput.value : 'Kiválasztott program';
-          const groupVal = document.getElementById('kapcsolat-group').value.trim();
-          const paymentVal = document.getElementById('kapcsolat-payment').value;
-          const msgVal = document.getElementById('kapcsolat-message').value.trim();
-          const consent = document.getElementById('kapcsolat-consent').checked;
-          const mediaConsent = document.getElementById('kapcsolat-media-consent').checked;
-
-          if (!nameVal || !addressVal || !phoneVal || !emailVal || !progVal || !consent) {
-            contactSuccess.innerHTML = '<strong>Kérlek, töltsd ki az összes kötelező mezőt (*) és fogadd el az adatkezelési tájékoztatót!</strong>';
-            contactSuccess.classList.add('is-visible');
-            return;
-          }
-
-          contactSuccess.innerHTML =
-            `<strong>Kedves ${nameVal}! Köszönöm a jelentkezésedet! <span class="beige-heart" aria-hidden="true"></span></strong><br/>` +
-            `A jelentkezési lapodat rögzítettük a következő programra: <strong>${progVal}</strong>` +
-            (groupVal ? ` (${groupVal})` : '') + `.<br/>` +
-            `<strong>Választott fizetési mód:</strong> ${paymentVal}.<br/>` +
-            `<strong>Átutalási adatok:</strong> K&amp;H Bank | 10401268-50526869-55891009 (Közlemény: <em>${nameVal} – ${progVal}</em>).<br/>` +
-            `A visszaigazolást és a részletes tudnivalókat hamarosan elküldjük a megadott e-mail-címedre (<strong>${emailVal}</strong> / ${phoneVal}, lakcím: ${addressVal}, fotó/videó hozzájárulás: ${mediaConsent ? 'igen' : 'nem'}).`;
-          contactSuccess.classList.add('is-visible');
-          contactForm.reset();
-          setSelectedProgram(progVal);
+      // Kapcsolat űrlap validációját és a visszaigazoló felugró ablakot a /_cms/site-forms.js kezeli.
+      if (contactForm) {
+        contactForm.addEventListener('reset', () => {
+          const currentProg = programInput ? programInput.value : 'Prémium Mentorprogram';
+          setTimeout(() => setSelectedProgram(currentProg || 'Prémium Mentorprogram'), 0);
         });
       }
 

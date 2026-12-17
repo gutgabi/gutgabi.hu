@@ -5812,8 +5812,453 @@ html[data-dark-footer="true"] .site-footer .footer-bottom-bar {
   margin: 0;
 }
 
+/* ==========================================================================
+   MOBILE RESPONSIVE OVERRIDES (<= 640px) — Prevent grid blowout & button clipping
+   ========================================================================== */
+.reziliencia-split-grid > *,
+.reziliencia-left-col,
+.reziliencia-pillar-card,
+.tk-info-collector-card > *,
+.tk-visual-grid > * {
+  min-width: 0;
+}
 
+@media (max-width: 640px) {
+  .btn,
+  .btn-cta,
+  .btn-pill,
+  .btn-stroked,
+  .btn-stroked-light,
+  .tk-subpage-link-btn,
+  .tk-select-chip,
+  .reziliencia-jump-pill,
+  .styles_option__jV_lg .styles_optionContent__TUDFM .btn {
+    white-space: normal;
+    max-width: 100%;
+    height: auto;
+    text-align: center;
+    line-height: 1.3;
+    flex-shrink: 1;
+    overflow-wrap: break-word;
+  }
 
+  .btn-size-large {
+    padding: 0.9rem 1.15rem;
+  }
+
+  .tk-info-collector-card,
+  .reziliencia-pillar-card {
+    padding: 1.5rem 1.1rem;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .tk-chip-selector {
+    max-width: 100%;
+  }
+
+  .subpage-actions {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   PASSWORD EYE TOGGLE, INLINE FORM ERRORS & CONFIRMATION POPUP MODAL
+   ========================================================================== */
+.pw-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.pw-input-wrap input {
+  width: 100%;
+  padding-right: 3rem !important;
+}
+
+.pw-toggle-btn {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5A4E3C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.pw-toggle-btn:hover,
+.pw-toggle-btn:focus-visible {
+  background-color: rgba(184, 142, 30, 0.14);
+  color: #252525;
+  outline: none;
+}
+
+.pw-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.kapcsolat-input.is-invalid,
+.kapcsolat-textarea.is-invalid,
+.cal-input.is-invalid,
+.videotar-field input.is-invalid {
+  border-color: #B42318 !important;
+  background-color: #FEF3F2 !important;
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12) !important;
+}
+
+.kapcsolat-consent-row.is-invalid {
+  outline: 1.5px solid #B42318;
+  background-color: rgba(254, 243, 242, 0.85);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+
+.field-error-msg {
+  margin-top: 0.35rem;
+  font-family: var(--font-inter);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #B42318;
+}
+
+.kapcsolat-success-box.is-error,
+.cal-booking-success.is-error {
+  background-color: #FEF3F2 !important;
+  border-color: #D92D20 !important;
+  color: #7A271A !important;
+}
+
+.gg-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(22, 20, 18, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.gg-confirm-backdrop[hidden] {
+  display: none;
+}
+
+.gg-confirm-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #FAF6EE;
+  border: 1.5px solid rgba(184, 142, 30, 0.55);
+  border-radius: 20px;
+  padding: 2rem 1.75rem 1.75rem;
+  box-shadow: 0 24px 60px rgba(20, 18, 14, 0.32);
+  color: #252525;
+  font-family: var(--font-inter);
+}
+
+.gg-confirm-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 37, 37, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: #252525;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gg-confirm-close:hover {
+  background: #FDF4DC;
+  border-color: #B88E1E;
+}
+
+.gg-confirm-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #D4AF37 0%, #ECD06F 55%, #C59B27 100%);
+  color: #252525;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.gg-confirm-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 3vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  color: #252525;
+}
+
+.gg-confirm-body {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #3B352A;
+}
+
+.gg-confirm-body p {
+  margin: 0 0 0.65rem;
+}
+
+.gg-confirm-bank {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background-color: #D7E7EF;
+  border-left: 4px solid #7898AB;
+  color: #1E2C35;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.gg-confirm-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   VIDEÓTÁR AUTH TABS, REAL BUNNY PLAYER & 1-CLICK ADMIN UI
+   ========================================================================== */
+.vt-auth-tabs {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  background-color: rgba(253, 244, 220, 0.7);
+  border: 1px solid rgba(184, 142, 30, 0.3);
+  border-radius: 999px;
+}
+
+.vt-auth-tab {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-inter);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5A4E3C;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vt-auth-tab.is-active {
+  background: linear-gradient(135deg, #D4AF37 0%, #ECD06F 55%, #C59B27 100%);
+  color: #252525;
+  box-shadow: 0 2px 8px rgba(184, 142, 30, 0.24);
+}
+
+.vt-field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 540px) {
+  .vt-field-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.vt-pending-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #FAF6EE;
+  border: 1.5px solid rgba(184, 142, 30, 0.45);
+  border-radius: 20px;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  box-shadow: 0 18px 42px rgba(37, 37, 37, 0.08);
+}
+
+.vt-player-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #141210;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.vt-player-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Admin Panel */
+.admin-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.admin-card {
+  background: #FAF6EE;
+  border: 1.5px solid rgba(184, 142, 30, 0.38);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 32px rgba(37, 37, 37, 0.05);
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.admin-stat-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(184, 142, 30, 0.28);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+}
+
+.admin-stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6B5720;
+}
+
+.admin-stat-num {
+  font-family: var(--font-editorial);
+  font-size: 2rem;
+  color: #252525;
+  margin-top: 0.25rem;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.admin-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.admin-member-row {
+  background: #FFFFFF;
+  border: 1px solid rgba(37, 37, 37, 0.14);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-member-info {
+  min-width: 240px;
+  flex: 1;
+}
+
+.admin-member-name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #252525;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-member-meta {
+  font-size: 0.86rem;
+  color: #4A4A4A;
+  margin-top: 0.3rem;
+  line-height: 1.45;
+}
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.admin-badge--pending { background: #FEF3C7; color: #92400E; }
+.admin-badge--active { background: #DCFCE7; color: #166534; }
+.admin-badge--expired { background: #F1F5F9; color: #475569; }
+.admin-badge--blocked { background: #FEE2E2; color: #991B1B; }
+
+.admin-member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.admin-mini-btn {
+  padding: 0.52rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 37, 37, 0.25);
+  background: #FAF6EE;
+  color: #252525;
+  font-family: var(--font-inter);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.admin-mini-btn:hover {
+  border-color: #B88E1E;
+  background: #FDF4DC;
+}
+
+.admin-mini-btn--primary {
+  background: linear-gradient(135deg, #D4AF37 0%, #ECD06F 55%, #C59B27 100%);
+  border-color: #B88E1E;
+}
+
+.admin-mini-btn--danger {
+  color: #B42318;
+  border-color: rgba(180, 35, 24, 0.35);
+  background: #FEF3F2;
+}
 
 
 
