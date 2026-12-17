@@ -114,7 +114,19 @@
                   <label for="member-password" data-cms="cd1ce577">Jelszó</label>
                   <a href="kapcsolat.html" class="videotar-forgot-link" data-cms="c71de706">Elfelejtett jelszó?</a>
                 </div>
-                <input type="password" id="member-password" name="password" placeholder="••••••••" value="" autocomplete="new-password" required />
+                <div class="pw-input-wrap">
+                  <input type="password" id="member-password" name="password" placeholder="••••••••" value="" autocomplete="new-password" required />
+                  <button type="button" class="pw-toggle-btn" id="toggle-member-password" aria-label="Jelszó megjelenítése" aria-pressed="false" title="Jelszó megjelenítése">
+                    <svg class="pw-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="pw-icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true" hidden>
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
               </div>
 
               <div id="videotar-login-notice" role="alert" style="display: none; padding: 0.9rem 1.05rem; border-radius: 10px; background-color: #D7E7EF; border-left: 4px solid #7898AB; color: #1E2C35; font-size: 0.9rem; line-height: 150%;"></div>
@@ -596,24 +608,72 @@
         link.addEventListener('click', () => setMenuOpen(false));
       });
 
+      // Password visibility eye toggle
+      const emailInput = document.getElementById('member-email');
+      const passwordInput = document.getElementById('member-password');
+      const togglePasswordBtn = document.getElementById('toggle-member-password');
+
+      if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener('click', () => {
+          const isHidden = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isHidden ? 'text' : 'password');
+          togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
+          togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Jelszó elrejtése' : 'Jelszó megjelenítése');
+          togglePasswordBtn.setAttribute('title', isHidden ? 'Jelszó elrejtése' : 'Jelszó megjelenítése');
+          const eye = togglePasswordBtn.querySelector('.pw-icon-eye');
+          const eyeOff = togglePasswordBtn.querySelector('.pw-icon-eye-off');
+          if (eye) eye.hidden = isHidden;
+          if (eyeOff) eyeOff.hidden = !isHidden;
+        });
+      }
+
       // Restricted Login Form (Do not allow proceeding to library view yet)
       const loginForm = document.getElementById('videotar-login-form');
       const loginNotice = document.getElementById('videotar-login-notice');
-      const emailInput = document.getElementById('member-email');
-      const passwordInput = document.getElementById('member-password');
+
+      function setFieldError(inputEl, message) {
+        if (!inputEl) return;
+        const fieldWrap = inputEl.closest('.videotar-field');
+        if (!fieldWrap) return;
+        let errEl = fieldWrap.querySelector('.field-error-msg');
+        if (message) {
+          inputEl.classList.add('is-invalid');
+          if (!errEl) {
+            errEl = document.createElement('div');
+            errEl.className = 'field-error-msg';
+            errEl.setAttribute('role', 'alert');
+            fieldWrap.appendChild(errEl);
+          }
+          errEl.textContent = message;
+        } else {
+          inputEl.classList.remove('is-invalid');
+          if (errEl) errEl.remove();
+        }
+      }
+
+      [emailInput, passwordInput].forEach((el) => {
+        if (el) el.addEventListener('input', () => setFieldError(el, ''));
+      });
 
       if (loginForm) {
         loginForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          if (!loginNotice) return;
           const emailVal = (emailInput && emailInput.value || '').trim();
           const passVal = (passwordInput && passwordInput.value || '').trim();
-          if (!emailVal || !passVal) {
-            loginNotice.innerHTML = '<strong>Kérlek, töltsd ki a mezőket!</strong><br/>A belépéshez add meg az e-mail címedet és a jelszavadat.';
-          } else {
-            loginNotice.innerHTML = '<strong>A belépés jelenleg korlátozott.</strong><br/>A zárt Videótár felülete jelenleg még nem érhető el, vagy a megadott adatokhoz nem tartozik aktív tagsági hozzáférés.';
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
+
+          setFieldError(emailInput, !emailVal ? 'Kérlek, add meg az e-mail címedet!' : (!emailValid ? 'Kérlek, adj meg egy érvényes e-mail címet!' : ''));
+          setFieldError(passwordInput, !passVal ? 'Kérlek, add meg a jelszavadat!' : '');
+
+          if (!emailVal || !emailValid || !passVal) {
+            if (loginNotice) loginNotice.style.display = 'none';
+            return;
           }
-          loginNotice.style.display = 'block';
+
+          if (loginNotice) {
+            loginNotice.innerHTML = '<strong>A belépés jelenleg korlátozott.</strong><br/>A zárt Videótár bejelentkezési rendszere átállás alatt van, ezért jelenleg még nem aktiváltuk az online fiókokat.';
+            loginNotice.style.display = 'block';
+          }
         });
       }
 

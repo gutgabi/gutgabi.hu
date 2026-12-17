@@ -5863,3 +5863,183 @@ html[data-dark-footer="true"] .site-footer .footer-bottom-bar {
   }
 }
 
+/* ==========================================================================
+   PASSWORD EYE TOGGLE, INLINE FORM ERRORS & CONFIRMATION POPUP MODAL
+   ========================================================================== */
+.pw-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.pw-input-wrap input {
+  width: 100%;
+  padding-right: 3rem !important;
+}
+
+.pw-toggle-btn {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5A4E3C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.pw-toggle-btn:hover,
+.pw-toggle-btn:focus-visible {
+  background-color: rgba(184, 142, 30, 0.14);
+  color: #252525;
+  outline: none;
+}
+
+.pw-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.kapcsolat-input.is-invalid,
+.kapcsolat-textarea.is-invalid,
+.cal-input.is-invalid,
+.videotar-field input.is-invalid {
+  border-color: #B42318 !important;
+  background-color: #FEF3F2 !important;
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12) !important;
+}
+
+.kapcsolat-consent-row.is-invalid {
+  outline: 1.5px solid #B42318;
+  background-color: rgba(254, 243, 242, 0.85);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+
+.field-error-msg {
+  margin-top: 0.35rem;
+  font-family: var(--font-inter);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #B42318;
+}
+
+.kapcsolat-success-box.is-error,
+.cal-booking-success.is-error {
+  background-color: #FEF3F2 !important;
+  border-color: #D92D20 !important;
+  color: #7A271A !important;
+}
+
+.gg-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(22, 20, 18, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.gg-confirm-backdrop[hidden] {
+  display: none;
+}
+
+.gg-confirm-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #FAF6EE;
+  border: 1.5px solid rgba(184, 142, 30, 0.55);
+  border-radius: 20px;
+  padding: 2rem 1.75rem 1.75rem;
+  box-shadow: 0 24px 60px rgba(20, 18, 14, 0.32);
+  color: #252525;
+  font-family: var(--font-inter);
+}
+
+.gg-confirm-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 37, 37, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: #252525;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gg-confirm-close:hover {
+  background: #FDF4DC;
+  border-color: #B88E1E;
+}
+
+.gg-confirm-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #D4AF37 0%, #ECD06F 55%, #C59B27 100%);
+  color: #252525;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.gg-confirm-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 3vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  color: #252525;
+}
+
+.gg-confirm-body {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #3B352A;
+}
+
+.gg-confirm-body p {
+  margin: 0 0 0.65rem;
+}
+
+.gg-confirm-bank {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background-color: #D7E7EF;
+  border-left: 4px solid #7898AB;
+  color: #1E2C35;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.gg-confirm-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+

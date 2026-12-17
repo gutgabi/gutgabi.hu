@@ -172,10 +172,10 @@ test.describe('Gut Gabi (gutgabi.hu) – Pixel-Nazi & Mobile Layout Audit', () =
     await menuBtn.click();
     await expect(menuCollapse).toHaveAttribute('aria-hidden', 'false');
 
-    // Kapcsolat űrlap teszt (mock /api/form)
+    // Kapcsolat űrlap validáció + sikeres beküldés (mock /api/form) + felugró ablak
     await page.route('**/api/form', async (route) => {
       const payload = route.request().postDataJSON();
-      expect(payload.form).toBe('kapcsolat-main-form');
+      expect(['kapcsolat-main-form', 'tk-info-form']).toContain(payload.form);
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -184,17 +184,39 @@ test.describe('Gut Gabi (gutgabi.hu) – Pixel-Nazi & Mobile Layout Audit', () =
     });
 
     await page.goto('/kapcsolat.html', { waitUntil: 'domcontentloaded' });
-    await page.locator('#kapcsolat-name').fill('Teszt Anna');
-    await page.locator('#kapcsolat-address').fill('6720 Szeged, Fő u. 1.');
+    // Üres beküldés -> mezőszintű hibaüzenetek
+    await page.locator('#kapcsolat-main-form button[type="submit"]').click();
+    await expect(page.locator('#kapcsolat-main-form .field-error-msg')).toHaveCount(5);
+    await expect(page.locator('#kapcsolat-success-box')).toHaveClass(/is-error/);
+
+    // Kitöltött beküldés -> felugró visszaigazoló ablak (#gg-confirm-modal)
+    await page.locator('#kapcsolat-lastname').fill('Teszt');
+    await page.locator('#kapcsolat-firstname').fill('Anna');
     await page.locator('#kapcsolat-phone').fill('+36301234567');
     await page.locator('#kapcsolat-email').fill('teszt@example.com');
     await page.locator('#kapcsolat-topic-chips button').first().click();
     await page.locator('#kapcsolat-consent').check();
     await page.locator('#kapcsolat-main-form button[type="submit"]').click();
+    await expect(page.locator('#gg-confirm-modal')).toBeVisible();
+    await expect(page.locator('#gg-confirm-title')).toContainText('Anna');
+    await page.locator('#gg-confirm-ok-btn').click();
+    await expect(page.locator('#gg-confirm-modal')).toBeHidden();
     await expect(page.locator('#kapcsolat-success-box')).toHaveClass(/is-visible/);
+
+    // Videótár jelszó szemecske + validáció ellenőrzése
+    await page.goto('/videotar.html', { waitUntil: 'domcontentloaded' });
+    const pwInput = page.locator('#member-password');
+    const pwToggle = page.locator('#toggle-member-password');
+    await expect(pwInput).toHaveAttribute('type', 'password');
+    await pwToggle.click();
+    await expect(pwInput).toHaveAttribute('type', 'text');
+    await pwToggle.click();
+    await expect(pwInput).toHaveAttribute('type', 'password');
+    await page.locator('#videotar-login-form button[type="submit"]').click();
+    await expect(page.locator('#videotar-login-form .field-error-msg')).toHaveCount(2);
   });
 
-  test('4. Security & Cloudflare _headers / sitemap / robots ellenőrzés', async () => {
+  test('4. Security & Cloudflare _headers / sitemap / robots & jogi adatok ellenőrzés', async () => {
     const headers = fs.readFileSync(path.join(ROOT, '_headers'), 'utf-8');
     expect(headers).toContain("font-src 'self' data:");
     expect(headers).toContain('Strict-Transport-Security:');
@@ -209,6 +231,12 @@ test.describe('Gut Gabi (gutgabi.hu) – Pixel-Nazi & Mobile Layout Audit', () =
     for (const file of ALL_HTML_PAGES) {
       const url = file === 'index.html' ? 'https://www.gutgabi.hu/' : `https://www.gutgabi.hu/${file}`;
       expect(sitemap).toContain(url);
+    }
+
+    for (const legalFile of ['impresszum.html', 'aszf.html', 'adatvedelem.html']) {
+      const html = fs.readFileSync(path.join(ROOT, legalFile), 'utf-8');
+      expect(html).not.toMatch(/Netezis|Magyar Posta|wp-content\/uploads/i);
+      expect(html).toContain('Cloudflare');
     }
   });
 });

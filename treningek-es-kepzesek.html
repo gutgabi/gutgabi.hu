@@ -676,10 +676,33 @@
 
           <div style="background-color: rgba(253, 244, 220, 0.88); border: 1px solid rgba(184, 142, 30, 0.32); border-radius: 14px; padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem;">
             <h3 class="typo-editorial-h3" style="font-size: 1.5rem; margin: 0;" data-cms="cb264464">Részletes programtájékoztató kérése</h3>
-            <form class="cal-mini-form" id="tk-info-form">
-              <input type="text" class="cal-input" placeholder="Teljes neved *" required id="tk-name" />
-              <input type="text" class="cal-input" placeholder="E-mail címed vagy telefonszámod *" required id="tk-contact" />
-              <input type="text" class="cal-input" placeholder="Kérdésed vagy megjegyzésed (opcionális)" id="tk-note" />
+            <form class="cal-mini-form" id="tk-info-form" novalidate>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.75rem;">
+                <div class="cal-field">
+                  <label class="kapcsolat-label" for="tk-lastname" style="display: block; margin-bottom: 0.3rem;">Vezetéknév *</label>
+                  <input type="text" class="cal-input" id="tk-lastname" name="last_name" placeholder="Pl. Kovács" autocomplete="family-name" required />
+                </div>
+                <div class="cal-field">
+                  <label class="kapcsolat-label" for="tk-firstname" style="display: block; margin-bottom: 0.3rem;">Keresztnév *</label>
+                  <input type="text" class="cal-input" id="tk-firstname" name="first_name" placeholder="Pl. Anna" autocomplete="given-name" required />
+                </div>
+              </div>
+              <div class="cal-field">
+                <label class="kapcsolat-label" for="tk-email" style="display: block; margin-bottom: 0.3rem;">E-mail-cím *</label>
+                <input type="email" class="cal-input" id="tk-email" name="email" placeholder="pelda@email.hu" autocomplete="email" required />
+              </div>
+              <div class="cal-field">
+                <label class="kapcsolat-label" for="tk-phone" style="display: block; margin-bottom: 0.3rem;">Telefonszám *</label>
+                <input type="tel" class="cal-input" id="tk-phone" name="phone" placeholder="+36 70 123 4567" autocomplete="tel" required />
+              </div>
+              <div class="cal-field">
+                <label class="kapcsolat-label" for="tk-note" style="display: block; margin-bottom: 0.3rem;">Kérdés / megjegyzés (opcionális)</label>
+                <input type="text" class="cal-input" id="tk-note" name="note" placeholder="Mivel kapcsolatban segíthetek?" />
+              </div>
+              <label class="kapcsolat-consent-row">
+                <input type="checkbox" id="tk-consent" name="consent" required />
+                <span>Megismertem az <a href="adatvedelem.html" target="_blank">adatkezelési tájékoztatót</a>, és hozzájárulok a megadott adataim kezeléséhez. <strong>(kötelező) *</strong></span>
+              </label>
               <button type="submit" class="btn btn-cta cal-book-submit" data-cms="c965e771">
                 KÉREM A RÉSZLETES INFORMÁCIÓKAT
                 <span class="btn-end-icon">

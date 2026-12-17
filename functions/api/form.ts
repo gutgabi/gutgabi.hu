@@ -51,6 +51,11 @@ export async function onRequestPost(context: {
       )
       .join('');
 
+    const emailRow = sanitizedRows.find(([k]) => /e-?mail/i.test(k));
+    const replyTo = emailRow && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailRow[1].trim())
+      ? emailRow[1].trim()
+      : undefined;
+
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:600px;color:#0f172a;">
         <h2>Új megkeresés érkezett a gutgabi.hu oldalról</h2>
@@ -68,6 +73,7 @@ export async function onRequestPost(context: {
       body: JSON.stringify({
         from: fromEmail,
         to: [toEmail],
+        ...(replyTo ? { reply_to: replyTo } : {}),
         subject: `[gutgabi.hu] Új üzenet (${String(body.form || 'kapcsolat')})`,
         html,
       }),
