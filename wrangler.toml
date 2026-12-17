@@ -6,3 +6,7 @@ pages_build_output_dir = "."
 binding = "DB"
 database_name = "gutgabi-db"
 database_id = "a0c12958-99d3-4568-b79d-8b0ee06d13e1"
+
+[vars]
+BUNNY_LIBRARY_ID = "826224"
+BUNNY_CDN_HOSTNAME = "vz-718588a4-ba0.b-cdn.net"

@@ -42,10 +42,11 @@ const BUNNY_API = 'https://video.bunnycdn.com';
 const STATUS_FINISHED = 4;
 
 async function bunnyGet<T>(env: Env, path: string): Promise<T> {
-  if (!env.BUNNY_API_KEY || !env.BUNNY_LIBRARY_ID) {
+  const libId = env.BUNNY_LIBRARY_ID || '826224';
+  if (!env.BUNNY_API_KEY) {
     throw new Error('Hiányzó Bunny Stream API beállítás.');
   }
-  const res = await fetch(`${BUNNY_API}/library/${env.BUNNY_LIBRARY_ID}${path}`, {
+  const res = await fetch(`${BUNNY_API}/library/${libId}${path}`, {
     headers: { AccessKey: env.BUNNY_API_KEY, Accept: 'application/json' },
   });
   if (!res.ok) throw new Error(`Bunny API hiba (${res.status})`);
